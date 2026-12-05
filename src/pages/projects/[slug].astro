@@ -1,0 +1,34 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { projects } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={project.title} description={project.description}>
+  <div class="content-container">
+    <p class="project-back-link">
+      <a class="project-navigation-link" href="/projects">&lt; Projects</a>
+    </p>
+    <article class="project-detail" aria-labelledby="project-title">
+      <h1 id="project-title">{project.title}</h1>
+      <p class="project-description">{project.description}</p>
+      <ul class="tag-list tag-list--topics" aria-label="Project topics">
+        {project.tags.map((tag) => <li>#{tag}</li>)}
+      </ul>
+      <ul
+        class="tag-list tag-list--technologies"
+        aria-label="Technologies Used"
+      >
+        {project.technologies.map((technology) => <li>{technology}</li>)}
+      </ul>
+    </article>
+  </div>
+</Layout>

@@ -1,0 +1,59 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { developmentStages, services, tools } from "../data/about";
+---
+
+<Layout
+  title="About"
+  description="Explore my web development services, product development process, and tools."
+>
+  <section class="about-intro" aria-labelledby="about-title">
+    <div class="content-container">
+      <h1 id="about-title">
+        I develop <wbr />
+        <span class="intro-specialty">progressive web apps </span>
+        <wbr />
+        with superior usability, tested.
+      </h1>
+      <p>
+        From any stage of development - I'm here to make the user experience feel effortless.
+      </p>
+    </div>
+  </section>
+
+  <section class="services" aria-labelledby="services-title">
+    <div class="content-container">
+      <h2 id="services-title">Services</h2>
+      <ul class="service-list">
+        {services.map((service) => <li>{service}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="development-process" aria-labelledby="process-title">
+    <div class="content-container">
+      <h2 id="process-title">Digital Product Development</h2>
+      <ol class="stage-list">
+        {
+          developmentStages.map((stage) => (
+            <li>
+              <p class="stage-title">
+                #{stage.number} {stage.title}
+              </p>
+              <p>{stage.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="tools" aria-labelledby="tools-title">
+    <div class="content-container">
+      <h2 id="tools-title">Tools used</h2>
+      <ul class="tool-list">
+        {tools.map((tool) => <li>{tool}</li>)}
+      </ul>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+import { services } from "../data/about";
+import { contact } from "../data/contact";
+---
+
+<Layout title="Portfolio">
+  <section class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">
+      I develop <wbr />
+      <span class="intro-specialty">progressive web apps </span>
+      <wbr />
+      with superior usability, tested.
+    </h1>
+    <div class="intro-details">
+      <p id="intro-paragraph">
+        From any stage of development - I'm here to make the user experience feel effortless.
+      </p>
+      <p class="intro-actions">
+        <a href={`mailto:${contact.email}`}>Email me</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="projects-preview" aria-labelledby="projects-title">
+    <div class="content-container">
+      <h2 id="projects-title">Projects</h2>
+      <div class="project-grid">
+        {
+          projects.map((project) => (
+            <ProjectCard project={project} headingLevel={3} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="services" aria-labelledby="services-title">
+    <div class="content-container">
+      <h2 id="services-title">Services</h2>
+      <ul class="service-list">
+        {services.map((service) => <li>{service}</li>)}
+      </ul>
+    </div>
+  </section>
+</Layout>

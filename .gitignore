@@ -1,0 +1,30 @@
+# This file is the root ignore file of the public mirror (see CONTRIBUTING.md),
+# so it must be complete without the repository-level .gitignore.
+
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+.pnpm-store/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables (document variables in .env.example only)
+.env
+.env.*
+!.env.example
+
+# editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

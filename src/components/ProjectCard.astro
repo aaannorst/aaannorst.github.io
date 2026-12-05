@@ -1,0 +1,30 @@
+---
+import type { projects } from "../data/projects";
+
+type Project = (typeof projects)[number];
+
+interface Props {
+  project: Project;
+  headingLevel: 2 | 3;
+  articleId?: string;
+}
+
+const { project, headingLevel, articleId } = Astro.props;
+const ProjectTitle = headingLevel === 2 ? "h2" : "h3";
+const titleId = `project-${project.slug}`;
+---
+
+<article class="project-card" id={articleId} aria-labelledby={titleId}>
+  <a class="project-card-link" href={`/projects/${project.slug}`}>
+    <div class="project-card-image" aria-hidden="true">
+      <span>Project image</span>
+    </div>
+    <div class="project-card-copy">
+      <ProjectTitle id={titleId}>{project.title}</ProjectTitle>
+      <p>{project.description}</p>
+    </div>
+    <span class="card-link project-navigation-link">
+      View project &gt;
+    </span>
+  </a>
+</article>

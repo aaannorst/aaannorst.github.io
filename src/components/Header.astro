@@ -1,0 +1,24 @@
+---
+const navItems = [
+  { label: "Projects", href: "/projects" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<header class="site-header">
+  <div class="site-header-content">
+    <a class="brand" href="/">aaannorst</a>
+
+    <details class="navigation-mobile">
+      <summary>menu</summary>
+      <nav aria-label="Primary navigation">
+        {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+    </details>
+
+    <nav class="navigation-desktop" aria-label="Primary navigation">
+      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+  </div>
+</header>
