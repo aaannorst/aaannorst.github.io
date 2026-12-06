@@ -69,7 +69,19 @@ import { developmentStages, tools } from "../data/about";
     <div class="content-container">
       <h2 id="tools-title">Tools used</h2>
       <ul class="tool-list">
-        {tools.map((tool) => <li>{tool}</li>)}
+        {
+          tools.map((tool) => (
+            <li>
+              {tool.icon && (
+                <span class="tool-icon">
+                  <img src={`/icons/tools/${tool.icon}.svg`} alt="" width="40" height="40" />
+                  {tool.trademark && <sup aria-hidden="true">™</sup>}
+                </span>
+              )}
+              <span>{tool.name}</span>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </section>

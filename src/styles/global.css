@@ -704,8 +704,35 @@ main {
 
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-1) var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: var(--space-2);
+}
+
+.tool-list li {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.tool-icon {
+  position: relative;
+  flex: 0 0 2.5rem;
+}
+
+.tool-icon img {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+}
+
+.tool-icon sup {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  font-size: 0.5rem;
 }
 
 .contact-preview a {

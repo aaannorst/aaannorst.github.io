@@ -28,39 +28,59 @@ export const developmentStages: readonly DevelopmentStage[] = [
     number: 4,
     title: "Interface Design",
     services: ["Design", "Mobile First", "UI"],
-    deliverables: ["Responsive interface designs", "UI component specifications"],
+    deliverables: [
+      "Responsive interface designs",
+      "UI component specifications",
+    ],
   },
   {
     number: 5,
     title: "Development",
     services: ["Web", "Front-End", "Prompt Engineering"],
-    deliverables: ["Application source code", "Reusable UI components", "Prompt templates"],
+    deliverables: [
+      "Application source code",
+      "Reusable UI components",
+      "Prompt templates",
+    ],
   },
   {
     number: 6,
     title: "Testing & Quality",
     services: ["Automated Testing", "Quality Assurance"],
-    deliverables: ["Automated test suite", "Accessibility review", "Test report"],
+    deliverables: [
+      "Automated test suite",
+      "Accessibility review",
+      "Test report",
+    ],
   },
   {
     number: 7,
     title: "Launch & Operations",
     services: ["Deployment", "Maintenance"],
-    deliverables: ["Deployment configuration", "Maintenance and handover notes"],
+    deliverables: [
+      "Deployment configuration",
+      "Maintenance and handover notes",
+    ],
   },
 ];
 
-export const tools = [
-  "Python",
-  "JavaScript",
-  "TypeScript",
-  "Astro",
-  "D3js",
-  "AlpineJS",
-  "React",
-  "git",
-  "PlayWright",
-  "GoogleMaps API",
-  "Github Pages",
-  "NodeJS",
-] as const;
+interface Tool {
+  name: string;
+  icon?: string;
+  trademark?: boolean;
+}
+
+export const tools: readonly Tool[] = [
+  { name: "Python", icon: "python", trademark: true },
+  { name: "JavaScript", icon: "javascript" },
+  { name: "TypeScript", icon: "typescript" },
+  { name: "Astro", icon: "astro" },
+  { name: "D3js", icon: "d3js" },
+  { name: "AlpineJS", icon: "alpinejs" },
+  { name: "React", icon: "react" },
+  { name: "git", icon: "git" },
+  { name: "PlayWright", icon: "playwright" },
+  { name: "GoogleMaps API" },
+  { name: "Github Pages" },
+  { name: "NodeJS", icon: "nodejs" },
+];
