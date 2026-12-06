@@ -1,4 +1,19 @@
-export const projects = [
+export interface Project {
+  slug: string;
+  title: string;
+  description: string;
+  technologies: string[];
+  tags: string[];
+  repoUrl?: string;
+  role?: string;
+  status?: string;
+  image?: {
+    src: string;
+    alt: string;
+  };
+}
+
+export const projects: Project[] = [
   {
     slug: "szoterkep",
     title: "Project - SzóTérKép®",

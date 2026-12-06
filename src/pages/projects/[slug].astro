@@ -20,6 +20,32 @@ const { project } = Astro.props;
     <article class="project-detail" aria-labelledby="project-title">
       <h1 id="project-title">{project.title}</h1>
       <p class="project-description">{project.description}</p>
+      {project.image && (
+        <figure class="project-detail-image">
+          <img src={project.image.src} alt={project.image.alt} />
+        </figure>
+      )}
+      {(project.role || project.status) && (
+        <dl class="project-meta">
+          {project.role && (
+            <div>
+              <dt>Role</dt>
+              <dd>{project.role}</dd>
+            </div>
+          )}
+          {project.status && (
+            <div>
+              <dt>Status</dt>
+              <dd>{project.status}</dd>
+            </div>
+          )}
+        </dl>
+      )}
+      {project.repoUrl && (
+        <p class="project-source">
+          <a href={project.repoUrl}>View source on GitHub</a>
+        </p>
+      )}
       <ul class="tag-list tag-list--topics" aria-label="Project topics">
         {project.tags.map((tag) => <li>#{tag}</li>)}
       </ul>
