@@ -525,6 +525,10 @@ main {
 
 .service-list--links li {
   padding: 0;
+  border-style: solid;
+  border-color: var(--stage-color);
+  background: var(--color-surface);
+  background: color-mix(in srgb, var(--stage-color) 7%, white);
 }
 
 .service-list--links a {
@@ -543,18 +547,29 @@ main {
 
 .stage-list {
   display: grid;
-  gap: var(--space-3);
-  counter-reset: stage;
+  gap: var(--space-4);
 }
 
 .stage-list > li {
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--color-border);
+  position: relative;
+  padding: var(--space-2);
+  border: 1px solid var(--stage-color);
+  border-radius: var(--space-1);
+  background: var(--color-surface);
+  background: color-mix(in srgb, var(--stage-color) 7%, white);
 }
 
-.stage-list p {
-  margin: var(--space-1) 0 0;
-  color: var(--color-muted);
+.stage-arrow {
+  position: absolute;
+  left: 1.75rem;
+  bottom: -2rem;
+  color: var(--stage-color);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.stage-list .service-list li {
+  background: var(--color-surface);
 }
 
 .stage-list .stage-title {
@@ -638,6 +653,7 @@ main {
 
   .stage-column-headings {
     margin-bottom: var(--space-2);
+    padding-inline: calc(var(--space-2) + 1px);
     font-weight: 750;
   }
 

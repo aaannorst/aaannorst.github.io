@@ -25,13 +25,13 @@ import { developmentStages, tools } from "../data/about";
     <div class="content-container">
       <h2 id="process-title">Digital Product Development</h2>
       <div class="stage-column-headings" aria-hidden="true">
-        <span>Stage</span>
+        <span>Stages</span>
         <span>Services</span>
         <span>Deliverables (examples)</span>
       </div>
       <ol class="stage-list">
         {
-          developmentStages.map((stage) => (
+          developmentStages.map((stage, index) => (
             <li
               id={`stage-${stage.number}`}
               class="stage-step"
@@ -54,6 +54,9 @@ import { developmentStages, tools } from "../data/about";
                     {stage.deliverables.map((deliverable) => <li>{deliverable}</li>)}
                   </ul>
                 </div>
+              )}
+              {index < developmentStages.length - 1 && (
+                <span class="stage-arrow" aria-hidden="true">↓</span>
               )}
             </li>
           ))
