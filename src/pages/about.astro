@@ -16,6 +16,7 @@ import { developmentStages, tools } from "../data/about";
       <p>
         Explore the services and stages involved in digital product development.
         Projects can begin at different stages and revisit them as needed.
+        Deliverables are examples and depend on the project scope.
       </p>
     </div>
   </section>
@@ -35,10 +36,17 @@ import { developmentStages, tools } from "../data/about";
                 <span class="stage-number">{stage.number}</span>
                 <span>{stage.title}</span>
               </h3>
-              <p>{stage.description}</p>
               <ul class="service-list" aria-label={`${stage.title} services`}>
                 {stage.services.map((service) => <li>{service}</li>)}
               </ul>
+              {stage.deliverables.length > 0 && (
+                <div class="stage-deliverables">
+                  <h4>Example deliverables</h4>
+                  <ul>
+                    {stage.deliverables.map((deliverable) => <li>{deliverable}</li>)}
+                  </ul>
+                </div>
+              )}
             </li>
           ))
         }

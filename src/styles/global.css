@@ -609,6 +609,18 @@ main {
   margin-top: var(--space-2);
 }
 
+.stage-deliverables {
+  margin-top: var(--space-2);
+}
+
+.stage-deliverables h4 {
+  margin: 0;
+}
+
+.stage-deliverables ul {
+  margin: var(--space-1) 0 0;
+}
+
 .tool-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

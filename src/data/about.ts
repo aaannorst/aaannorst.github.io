@@ -1,47 +1,54 @@
-export const developmentStages = [
+interface DevelopmentStage {
+  number: number;
+  title: string;
+  services: readonly string[];
+  deliverables: readonly string[];
+}
+
+export const developmentStages: readonly DevelopmentStage[] = [
   {
     number: 1,
     title: "Discovery & Strategy",
-    description: "Product requirements, research, objectives and roadmap.",
     services: ["Product Development", "Planning"],
+    deliverables: ["Product brief", "Prioritized roadmap"],
   },
   {
     number: 2,
     title: "Structure & Experience",
-    description: "UX, information architecture, user journeys and wireframes.",
     services: ["User eXperience", "Information Architecture"],
+    deliverables: ["Site map", "User flows", "Wireframes"],
   },
   {
     number: 3,
     title: "Brand & Creative",
-    description: "Identity, art direction, visual systems and guidelines.",
     services: ["Art Direction", "Identity Design"],
+    deliverables: ["Visual identity", "Brand guidelines"],
   },
   {
     number: 4,
     title: "Interface Design",
-    description: "Web design, mobile-first and responsive UI.",
     services: ["Design", "Mobile First", "UI"],
+    deliverables: ["Responsive interface designs", "UI component specifications"],
   },
   {
     number: 5,
     title: "Development",
-    description: "Front-end implementation, components and AI integrations.",
     services: ["Web", "Front-End", "Prompt Engineering"],
+    deliverables: ["Application source code", "Reusable UI components", "Prompt templates"],
   },
   {
     number: 6,
     title: "Testing & Quality",
-    description: "Automated testing, accessibility and QA.",
     services: ["Automated Testing", "Quality Assurance"],
+    deliverables: ["Automated test suite", "Accessibility review", "Test report"],
   },
   {
     number: 7,
     title: "Launch & Operations",
-    description: "Deployment, monitoring, maintenance and optimization.",
     services: ["Deployment", "Maintenance"],
+    deliverables: ["Deployment configuration", "Maintenance and handover notes"],
   },
-] as const;
+];
 
 export const tools = [
   "Python",
