@@ -24,6 +24,11 @@ import { developmentStages, tools } from "../data/about";
   <section class="development-process" aria-labelledby="process-title">
     <div class="content-container">
       <h2 id="process-title">Digital Product Development</h2>
+      <div class="stage-column-headings" aria-hidden="true">
+        <span>Stage</span>
+        <span>Services</span>
+        <span>Deliverables (examples)</span>
+      </div>
       <ol class="stage-list">
         {
           developmentStages.map((stage) => (
@@ -36,9 +41,12 @@ import { developmentStages, tools } from "../data/about";
                 <span class="stage-number">{stage.number}</span>
                 <span>{stage.title}</span>
               </h3>
-              <ul class="service-list" aria-label={`${stage.title} services`}>
-                {stage.services.map((service) => <li>{service}</li>)}
-              </ul>
+              <div class="stage-services">
+                <h4>Services</h4>
+                <ul class="service-list" aria-label={`${stage.title} services`}>
+                  {stage.services.map((service) => <li>{service}</li>)}
+                </ul>
+              </div>
               {stage.deliverables.length > 0 && (
                 <div class="stage-deliverables">
                   <h4>Example deliverables</h4>
