@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { developmentStages, services, tools } from "../data/about";
+import { developmentStages, tools } from "../data/about";
 ---
 
 <Layout
@@ -9,24 +9,11 @@ import { developmentStages, services, tools } from "../data/about";
 >
   <section class="about-intro" aria-labelledby="about-title">
     <div class="content-container">
-      <h1 id="about-title">
-        I develop <wbr />
-        <span class="intro-specialty">progressive web apps </span>
-        <wbr />
-        with superior usability, tested.
-      </h1>
+      <h1 id="about-title">How I work</h1>
       <p>
-        From any stage of development - I'm here to make the user experience feel effortless.
+        Explore the services and stages involved in digital product development.
+        Projects can begin at different stages and revisit them as needed.
       </p>
-    </div>
-  </section>
-
-  <section class="services" aria-labelledby="services-title">
-    <div class="content-container">
-      <h2 id="services-title">Services</h2>
-      <ul class="service-list">
-        {services.map((service) => <li>{service}</li>)}
-      </ul>
     </div>
   </section>
 
@@ -36,11 +23,14 @@ import { developmentStages, services, tools } from "../data/about";
       <ol class="stage-list">
         {
           developmentStages.map((stage) => (
-            <li>
-              <p class="stage-title">
+            <li id={`stage-${stage.number}`}>
+              <h3 class="stage-title">
                 #{stage.number} {stage.title}
-              </p>
+              </h3>
               <p>{stage.description}</p>
+              <ul class="service-list" aria-label={`${stage.title} services`}>
+                {stage.services.map((service) => <li>{service}</li>)}
+              </ul>
             </li>
           ))
         }

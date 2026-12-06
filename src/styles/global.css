@@ -512,13 +512,30 @@ main {
   border-radius: var(--space-1);
 }
 
+.service-list--links li {
+  padding: 0;
+}
+
+.service-list--links a {
+  min-height: var(--tap-target-min);
+  padding: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.service-list--links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .stage-list {
   display: grid;
   gap: var(--space-3);
   counter-reset: stage;
 }
 
-.stage-list li {
+.stage-list > li {
   padding-top: var(--space-2);
   border-top: 1px solid var(--color-border);
 }
@@ -529,8 +546,14 @@ main {
 }
 
 .stage-list .stage-title {
+  margin: 0;
   color: var(--color-text);
+  font-size: 1rem;
   font-weight: 750;
+}
+
+.stage-list .service-list {
+  margin-top: var(--space-2);
 }
 
 .tool-list {

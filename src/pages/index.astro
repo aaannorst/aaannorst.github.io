@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { projects } from "../data/projects";
-import { services } from "../data/about";
+import { developmentStages } from "../data/about";
 import { contact } from "../data/contact";
 ---
 
@@ -40,8 +40,14 @@ import { contact } from "../data/contact";
   <section class="services" aria-labelledby="services-title">
     <div class="content-container">
       <h2 id="services-title">Services</h2>
-      <ul class="service-list">
-        {services.map((service) => <li>{service}</li>)}
+      <ul class="service-list service-list--links">
+        {
+          developmentStages.map((stage) => (
+            <li>
+              <a href={`/about#stage-${stage.number}`}>{stage.title}</a>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </section>
