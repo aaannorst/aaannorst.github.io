@@ -10,6 +10,9 @@ import { developmentStages, tools } from "../data/about";
   <section class="about-intro" aria-labelledby="about-title">
     <div class="content-container">
       <h1 id="about-title">How I work</h1>
+      <p id="intro-paragraph">
+        From any stage of development - I'm here to make the user experience feel effortless.
+      </p>
       <p>
         Explore the services and stages involved in digital product development.
         Projects can begin at different stages and revisit them as needed.
@@ -23,9 +26,14 @@ import { developmentStages, tools } from "../data/about";
       <ol class="stage-list">
         {
           developmentStages.map((stage) => (
-            <li id={`stage-${stage.number}`}>
+            <li
+              id={`stage-${stage.number}`}
+              class="stage-step"
+              data-stage={stage.number}
+            >
               <h3 class="stage-title">
-                #{stage.number} {stage.title}
+                <span class="stage-number">{stage.number}</span>
+                <span>{stage.title}</span>
               </h3>
               <p>{stage.description}</p>
               <ul class="service-list" aria-label={`${stage.title} services`}>

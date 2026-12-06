@@ -40,15 +40,18 @@ import { contact } from "../data/contact";
   <section class="services" aria-labelledby="services-title">
     <div class="content-container">
       <h2 id="services-title">Services</h2>
-      <ul class="service-list service-list--links">
+      <ol class="service-list service-list--links">
         {
           developmentStages.map((stage) => (
-            <li>
-              <a href={`/about#stage-${stage.number}`}>{stage.title}</a>
+            <li class="stage-step" data-stage={stage.number}>
+              <a href={`/about#stage-${stage.number}`}>
+                <span class="stage-number">{stage.number}</span>
+                <span>{stage.title}</span>
+              </a>
             </li>
           ))
         }
-      </ul>
+      </ol>
     </div>
   </section>
 </Layout>

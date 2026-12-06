@@ -10,6 +10,13 @@
   --color-accent: #333333;
   --color-accent-hover: #111111;
   --color-focus: #111111;
+  --brand-red: #d00000;
+  --brand-orange: #d94f00;
+  --brand-yellow: #8e6e00;
+  --brand-green: #00883e;
+  --brand-teal: #007f83;
+  --brand-blue: #005bb5;
+  --brand-violet: #6326ad;
   --page-gutter: 2rem;
   --page-side-gutter: 1rem;
   --page-width: 64rem;
@@ -207,14 +214,14 @@ main {
   color: var(--color-text);
   background-image: linear-gradient(
     90deg,
-    #d00000,
-    #d94f00,
-    #8e6e00,
-    #00883e,
-    #007f83,
-    #005bb5,
-    #6326ad,
-    #d00000
+    var(--brand-red),
+    var(--brand-orange),
+    var(--brand-yellow),
+    var(--brand-green),
+    var(--brand-teal),
+    var(--brand-blue),
+    var(--brand-violet),
+    var(--brand-red)
   );
   background-position: 0 50%;
   background-size: 200% 100%;
@@ -521,6 +528,7 @@ main {
   padding: var(--space-1);
   display: inline-flex;
   align-items: center;
+  gap: var(--space-1);
   font-weight: 600;
 }
 
@@ -547,7 +555,52 @@ main {
 
 .stage-list .stage-title {
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
   color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.stage-step[data-stage="1"] {
+  --stage-color: var(--brand-violet);
+}
+
+.stage-step[data-stage="2"] {
+  --stage-color: var(--brand-blue);
+}
+
+.stage-step[data-stage="3"] {
+  --stage-color: var(--brand-teal);
+}
+
+.stage-step[data-stage="4"] {
+  --stage-color: var(--brand-green);
+}
+
+.stage-step[data-stage="5"] {
+  --stage-color: var(--brand-yellow);
+}
+
+.stage-step[data-stage="6"] {
+  --stage-color: var(--brand-orange);
+  --stage-number-color: #000000;
+}
+
+.stage-step[data-stage="7"] {
+  --stage-color: var(--brand-red);
+}
+
+.stage-number {
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--stage-color);
+  color: var(--stage-number-color, #ffffff);
   font-size: 1rem;
   font-weight: 750;
 }
