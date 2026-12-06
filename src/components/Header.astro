@@ -22,3 +22,23 @@ const navItems = [
     </nav>
   </div>
 </header>
+
+<script>
+  const mobileNavigation = document.querySelector(".navigation-mobile");
+
+  if (mobileNavigation instanceof HTMLDetailsElement) {
+    mobileNavigation.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("nav a")) {
+        mobileNavigation.open = false;
+      }
+    });
+
+    mobileNavigation.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mobileNavigation.open) {
+        event.preventDefault();
+        mobileNavigation.open = false;
+        mobileNavigation.querySelector("summary")?.focus();
+      }
+    });
+  }
+</script>
