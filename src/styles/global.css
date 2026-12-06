@@ -545,6 +545,10 @@ main {
   text-underline-offset: 0.2em;
 }
 
+.development-process {
+  --stage-border: 4px;
+}
+
 .stage-list {
   display: grid;
   gap: var(--space-4);
@@ -553,7 +557,7 @@ main {
 .stage-list > li {
   position: relative;
   padding: var(--space-2);
-  border: 2px solid var(--stage-color);
+  border: var(--stage-border) solid var(--stage-color);
   border-radius: var(--space-1);
   background: var(--color-surface);
   background: color-mix(in srgb, var(--stage-color) 7%, white);
@@ -561,7 +565,7 @@ main {
 
 .stage-arrow {
   position: absolute;
-  left: calc(var(--space-2) + 2px + 1.5rem);
+  left: calc(var(--space-2) + var(--stage-border) + 1.5rem);
   bottom: -2.25rem;
   color: var(--stage-color);
   font-size: 2rem;
@@ -608,7 +612,7 @@ main {
 
 .stage-step[data-stage="6"] {
   --stage-color: var(--brand-orange);
-  --stage-number-color: #000000;
+  /* --stage-number-color: #000000; */
 }
 
 .stage-step[data-stage="7"] {
@@ -675,7 +679,7 @@ main {
 
   .stage-column-headings {
     margin-bottom: var(--space-2);
-    padding-inline: calc(var(--space-2) + 2px);
+    padding-inline: calc(var(--space-2) + var(--stage-border));
     font-size: 1.125rem;
     font-weight: 750;
   }
@@ -829,7 +833,6 @@ main {
     grid-template-columns: minmax(0, 1fr) minmax(14rem, 1fr);
     align-items: end;
   }
-
 }
 
 /* Use wider full-width shells with aligned inner content. */
