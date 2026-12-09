@@ -6,15 +6,14 @@ type Project = (typeof projects)[number];
 interface Props {
   project: Project;
   headingLevel: 2 | 3;
-  articleId?: string;
 }
 
-const { project, headingLevel, articleId } = Astro.props;
+const { project, headingLevel } = Astro.props;
 const ProjectTitle = headingLevel === 2 ? "h2" : "h3";
 const titleId = `project-${project.slug}`;
 ---
 
-<article class="project-card" id={articleId} aria-labelledby={titleId}>
+<article class="project-card" aria-labelledby={titleId}>
   <a class="project-card-link" href={`/projects/${project.slug}`}>
     <div class="project-card-image" aria-hidden="true">
       <span>Project image</span>

@@ -17,9 +17,9 @@ const { project } = Astro.props;
     <p class="project-back-link">
       <a class="project-navigation-link" href="/projects">&lt; Projects</a>
     </p>
-    <article class="project-detail" aria-labelledby="project-title">
+    <article aria-labelledby="project-title">
       <h1 id="project-title">{project.title}</h1>
-      <p class="project-description">{project.description}</p>
+      <p>{project.description}</p>
       {project.image && (
         <figure class="project-detail-image">
           <img src={project.image.src} alt={project.image.alt} />

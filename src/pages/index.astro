@@ -7,24 +7,24 @@ import { contact } from "../data/contact";
 ---
 
 <Layout title="Portfolio">
-  <section class="intro" aria-labelledby="intro-title">
+  <section class="home-intro" aria-labelledby="intro-title">
     <h1 id="intro-title">
       I develop <wbr />
-      <span class="intro-specialty">progressive web apps </span>
+      <span class="home-intro-specialty">progressive web apps </span>
       <wbr />
       with superior usability, tested.
     </h1>
-    <div class="intro-details">
-      <p id="intro-paragraph">
+    <div class="home-intro-details">
+      <p>
         From any stage of development - I'm here to make the user experience feel effortless.
       </p>
-      <p class="intro-actions">
+      <p>
         <a href={`mailto:${contact.email}`}>Email me</a>
       </p>
     </div>
   </section>
 
-  <section class="projects-preview" aria-labelledby="projects-title">
+  <section aria-labelledby="projects-title">
     <div class="content-container">
       <h2 id="projects-title">Projects</h2>
       <div class="project-grid">
@@ -37,7 +37,7 @@ import { contact } from "../data/contact";
     </div>
   </section>
 
-  <section class="services" aria-labelledby="services-title">
+  <section aria-labelledby="services-title">
     <div class="content-container">
       <h2 id="services-title">Services</h2>
       <ol class="service-list service-list--links">

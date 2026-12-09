@@ -8,17 +8,13 @@ import { projects } from "../data/projects";
   title="Projects"
   description="Explore selected projects, summaries, and technologies."
 >
-  <section class="projects-list" aria-labelledby="projects-page-title">
+  <section aria-labelledby="projects-title">
     <div class="content-container">
-      <h1 class="projects-page-title" id="projects-page-title">Projects</h1>
+      <h1 id="projects-title">Projects</h1>
       <div class="project-grid">
         {
           projects.map((project) => (
-            <ProjectCard
-              project={project}
-              headingLevel={2}
-              articleId={project.slug}
-            />
+            <ProjectCard project={project} headingLevel={2} />
           ))
         }
       </div>
