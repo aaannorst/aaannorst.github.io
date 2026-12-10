@@ -1,12 +1,16 @@
 import type { APIRoute } from "astro";
 import { projects } from "../data/projects";
 
+// Static top-level pages are discovered from the file system, so new pages are included automatically.
+const pagePaths = Object.keys(import.meta.glob("./*.astro"))
+  .map((file) => file.replace(/^\.\/|\.astro$/g, ""))
+  .filter((name) => name !== "404")
+  .map((name) => (name === "index" ? "/" : `/${name}/`));
+
 const paths = [
-  "/",
-  "/projects/",
-  "/about/",
+  ...pagePaths,
   ...projects.map((project) => `/projects/${project.slug}/`),
-];
+].sort();
 
 export const GET: APIRoute = ({ site }) => {
   const urls = paths
