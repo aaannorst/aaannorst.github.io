@@ -41,6 +41,8 @@
 /* Base elements, links, and keyboard accessibility */
 * {
   box-sizing: border-box;
+  /* Dev only: uncomment to show the layout grid. */
+  /* border: 1px dashed cyan; */
 }
 
 html {
@@ -79,8 +81,21 @@ a {
   text-decoration: none;
 }
 
+:where(a:not(.project-card-link)) {
+  font-weight: 600;
+}
+
 a:hover {
   color: var(--color-accent-hover);
+}
+
+a:not(.project-card-link):hover,
+.navigation-mobile summary:hover {
+  font-weight: 800;
+}
+
+a.brand:hover {
+  font-weight: 900;
 }
 
 a:focus-visible,
@@ -130,9 +145,11 @@ summary:focus-visible {
 }
 
 .brand,
+.navigation-mobile summary,
 .navigation-mobile nav a,
 .navigation-desktop a,
-.site-footer a {
+.site-footer a,
+.project-navigation-link {
   font-size: 1.25rem;
 }
 
@@ -149,7 +166,7 @@ summary:focus-visible {
   min-height: var(--tap-target-min);
   padding-block: 0.625rem;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .navigation-mobile summary::marker {
@@ -182,6 +199,11 @@ summary:focus-visible {
 .navigation-desktop a {
   min-height: var(--tap-target-min);
   padding: var(--space-1);
+}
+
+.navigation-mobile nav a[aria-current],
+.navigation-desktop a[aria-current] {
+  font-weight: 900;
 }
 
 .navigation-desktop {
@@ -304,7 +326,7 @@ main > section + section {
   border-radius: 0.25rem;
   background: var(--color-accent);
   color: var(--color-surface);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .home-intro-details a:hover {
@@ -339,19 +361,16 @@ main > section + section {
   overflow: hidden;
   transition:
     border-color 160ms ease,
-    box-shadow 160ms ease,
-    transform 160ms ease;
+    box-shadow 160ms ease;
 }
 
 .project-card:hover {
   border-color: var(--color-border-strong);
   box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 12%);
-  transform: translateY(-2px);
 }
 
 .project-card:active {
   box-shadow: 0 0.0625rem 0.25rem rgb(0 0 0 / 14%);
-  transform: translateY(0);
 }
 
 .project-card-link {
@@ -407,7 +426,7 @@ main > section + section {
 
 .project-navigation-link {
   color: var(--color-accent);
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .project-detail-image {
@@ -445,27 +464,19 @@ main > section + section {
   margin: var(--space-2) var(--space-3) var(--space-3);
 }
 
-.project-card-link:hover .project-navigation-link {
-  color: var(--color-accent-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
+.project-card-link:hover .project-navigation-link,
 .project-card-link:focus-visible .project-navigation-link {
   color: var(--color-accent-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+}
+
+.project-card-link:hover .project-navigation-link {
+  font-weight: 800;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .project-card,
   .project-card-link {
     transition: none;
-  }
-
-  .project-card:hover,
-  .project-card:active {
-    transform: none;
   }
 }
 
@@ -529,9 +540,90 @@ main > section + section {
   font-weight: 600;
 }
 
-.service-list--links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+/* Home page: stages as horizontal stripes that open one at a time */
+.stage-tabs {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.stage-tabs details {
+  border: 2px solid var(--stage-color);
+  border-radius: var(--space-1);
+  background: var(--color-surface);
+  background: color-mix(in srgb, var(--stage-color) 7%, white);
+}
+
+.stage-tabs summary {
+  min-height: var(--tap-target-min);
+  padding: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: 750;
+  list-style: none;
+}
+
+.stage-tabs summary::-webkit-details-marker {
+  display: none;
+}
+
+.stage-tabs summary::after {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-inline-start: auto;
+  margin-inline-end: var(--space-1);
+  border-right: 2px solid var(--stage-color);
+  border-bottom: 2px solid var(--stage-color);
+  transform: rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.stage-tabs details[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.stage-tabs-panel {
+  padding: 0 var(--space-2) var(--space-2);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.stage-tabs-panel h4 {
+  margin: 0 0 var(--space-1);
+}
+
+.stage-tabs .service-list li {
+  border-color: var(--stage-color);
+  background: var(--color-surface);
+}
+
+.stage-tabs-deliverables {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .stage-tabs-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline-start: calc(var(--space-1) + 3rem + var(--space-1));
+  }
+
+  .stage-tabs-panel > a {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-tabs summary::after {
+    transition: none;
+  }
 }
 
 .about-what {
@@ -738,18 +830,13 @@ main > section + section {
   color: #d6d6d686;
 }
 
-.site-footer-content {
-  display: grid;
-  gap: var(--space-4);
-}
-
 .site-footer p {
   margin: 0;
 }
 
-.site-footer > div h2 {
+.site-footer h2 {
   color: #bdbdbd;
-  margin: 0 0 var(--space-4);
+  margin: 0;
   font-weight: 750;
 }
 
@@ -760,7 +847,12 @@ main > section + section {
 .site-footer nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.site-footer .footer-email {
+  grid-column: 1 / -1;
 }
 
 .site-footer a {
@@ -768,13 +860,9 @@ main > section + section {
   display: inline-flex;
   align-items: center;
   color: #ffffff;
-  font-size: 1.125rem;
   text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.site-footer nav a {
   gap: var(--space-1);
+  overflow-wrap: anywhere;
 }
 
 .site-footer a:hover {
@@ -785,7 +873,7 @@ main > section + section {
   outline-color: #ffffff;
 }
 
-.social-icon {
+.footer-icon {
   width: 1.125rem;
   height: 1.125rem;
   flex: none;
@@ -813,9 +901,12 @@ main > section + section {
     padding: var(--space-1) 0;
   }
 
-  .site-footer-content {
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 1fr);
-    align-items: end;
+  .site-footer nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer .footer-email {
+    grid-column: auto;
   }
 }
 

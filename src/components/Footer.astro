@@ -4,15 +4,12 @@ import { contact } from "../data/contact";
 
 <footer id="contact" class="site-footer">
   <div class="site-footer-content">
-    <div>
-      <h2>Let's connect!</h2>
-      <a href={`mailto:${contact.email}`}>{contact.email}</a>
-    </div>
+    <h2>Let's connect!</h2>
 
-    <nav aria-label="External links">
+    <nav aria-label="Contact and external links">
       <a href={contact.github} rel="me">
         <svg
-          class="social-icon"
+          class="footer-icon"
           aria-hidden="true"
           focusable="false"
           viewBox="0 0 24 24"
@@ -26,7 +23,7 @@ import { contact } from "../data/contact";
       </a>
       <a href={contact.linkedin} rel="me">
         <svg
-          class="social-icon"
+          class="footer-icon"
           aria-hidden="true"
           focusable="false"
           viewBox="0 0 24 24"
@@ -38,8 +35,24 @@ import { contact } from "../data/contact";
         </svg>
         LinkedIn
       </a>
+      <a class="footer-email" href={`mailto:${contact.email}`}>
+        <svg
+          class="footer-icon"
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 24 24"
+        >
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3 5h18v14H3zM3 6l9 7 9-7"></path>
+        </svg>
+        {contact.email}
+      </a>
     </nav>
-
   </div>
   <p class="copyright">&copy; 2026 aaannorst</p>
 </footer>

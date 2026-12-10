@@ -80,7 +80,8 @@ export const tools: readonly Tool[] = [
   { name: "React", icon: "react" },
   { name: "git", icon: "git" },
   { name: "PlayWright", icon: "playwright" },
-  { name: "GoogleMaps API" },
-  { name: "Github Pages" },
   { name: "NodeJS", icon: "nodejs" },
+  // linux
+  // FreeCAD
+  // blender
 ];

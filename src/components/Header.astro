@@ -4,6 +4,12 @@ const navItems = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "#contact" },
 ];
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const currentPage = (href: string) => {
+  if (pathname === href) return "page";
+  if (href !== "#contact" && pathname.startsWith(`${href}/`)) return "location";
+  return undefined;
+};
 ---
 
 <header class="site-header">
@@ -13,12 +19,24 @@ const navItems = [
     <details class="navigation-mobile">
       <summary>menu</summary>
       <nav aria-label="Primary navigation">
-        {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+        {
+          navItems.map((item) => (
+            <a href={item.href} aria-current={currentPage(item.href)}>
+              {item.label}
+            </a>
+          ))
+        }
       </nav>
     </details>
 
     <nav class="navigation-desktop" aria-label="Primary navigation">
-      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+      {
+        navItems.map((item) => (
+          <a href={item.href} aria-current={currentPage(item.href)}>
+            {item.label}
+          </a>
+        ))
+      }
     </nav>
   </div>
 </header>

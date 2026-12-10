@@ -54,4 +54,39 @@ import { contact } from "../data/contact";
       </ol>
     </div>
   </section>
+
+  <section aria-labelledby="services-tabs-title">
+    <div class="content-container">
+      <h2 id="services-tabs-title">Services</h2>
+      <ol class="stage-tabs">
+        {
+          developmentStages.map((stage) => (
+            <li class="stage-step" data-stage={stage.number}>
+              <details name="services-stage">
+                <summary>
+                  <span class="stage-number">{stage.number}</span>
+                  <span>{stage.title}</span>
+                </summary>
+                <div class="stage-tabs-panel">
+                  <div>
+                    <h4>Services</h4>
+                    <ul class="service-list" aria-label={`${stage.title} services`}>
+                      {stage.services.map((service) => <li>{service}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4>Example deliverables</h4>
+                    <ul class="stage-tabs-deliverables">
+                      {stage.deliverables.map((deliverable) => <li>✔ {deliverable}</li>)}
+                    </ul>
+                  </div>
+                  <a href={`/about#stage-${stage.number}`}>More on this stage</a>
+                </div>
+              </details>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
 </Layout>
