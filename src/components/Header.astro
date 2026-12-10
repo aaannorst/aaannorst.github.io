@@ -17,9 +17,21 @@ const currentPage = (href: string) => {
   <div class="site-header-content">
     <a class="brand" href="/">aaannorst</a>
 
-    <details class="navigation-mobile">
-      <summary>menu</summary>
-      <nav aria-label="Primary navigation">
+    <div class="header-actions">
+      <details class="navigation-mobile">
+        <summary>menu</summary>
+        <nav aria-label="Primary navigation">
+          {
+            navItems.map((item) => (
+              <a href={item.href} aria-current={currentPage(item.href)}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </details>
+
+      <nav class="navigation-desktop" aria-label="Primary navigation">
         {
           navItems.map((item) => (
             <a href={item.href} aria-current={currentPage(item.href)}>
@@ -28,19 +40,88 @@ const currentPage = (href: string) => {
           ))
         }
       </nav>
-    </details>
 
-    <nav class="navigation-desktop" aria-label="Primary navigation">
-      {
-        navItems.map((item) => (
-          <a href={item.href} aria-current={currentPage(item.href)}>
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-label="Dark theme"
+        aria-pressed="false"
+        hidden
+      >
+        <svg
+          class="theme-icon theme-icon-moon"
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 24 24"
+        >
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path>
+        </svg>
+        <svg
+          class="theme-icon theme-icon-sun"
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 24 24"
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+            ></path>
+          </g>
+        </svg>
+      </button>
+    </div>
   </div>
 </header>
+
+<!-- theme toggle: keeps the choice in localStorage; without a choice the system preference applies -->
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".theme-toggle");
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  const isDark = () => {
+    const forced = document.documentElement.dataset.theme;
+    return forced ? forced === "dark" : systemDark.matches;
+  };
+
+  const sync = () => {
+    toggle?.setAttribute("aria-pressed", String(isDark()));
+    themeColorMeta?.setAttribute(
+      "content",
+      getComputedStyle(document.documentElement).backgroundColor,
+    );
+  };
+
+  if (toggle) {
+    toggle.hidden = false;
+    sync();
+
+    toggle.addEventListener("click", () => {
+      const next = isDark() ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // storage unavailable: the choice applies to this page view only
+      }
+      sync();
+    });
+
+    systemDark.addEventListener("change", sync);
+  }
+</script>
 
 <!-- close the <details> menu on link activation and Escape -->
 <script>
