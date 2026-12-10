@@ -1,13 +1,14 @@
 ---
 const navItems = [
-  { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
+  { label: "Projects", href: "/projects/" },
+  { label: "About", href: "/about/" },
   { label: "Contact", href: "#contact" },
 ];
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const currentPage = (href: string) => {
-  if (pathname === href) return "page";
-  if (href !== "#contact" && pathname.startsWith(`${href}/`)) return "location";
+  const target = href.replace(/\/+$/, "");
+  if (pathname === target) return "page";
+  if (href !== "#contact" && pathname.startsWith(`${target}/`)) return "location";
   return undefined;
 };
 ---

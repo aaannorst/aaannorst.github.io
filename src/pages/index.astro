@@ -44,7 +44,7 @@ import { contact } from "../data/contact";
         {
           developmentStages.map((stage) => (
             <li class="stage-step" data-stage={stage.number}>
-              <a href={`/about#stage-${stage.number}`}>
+              <a href={`/about/#stage-${stage.number}`}>
                 <span class="stage-number">{stage.number}</span>
                 <span>{stage.title}</span>
               </a>
@@ -80,7 +80,7 @@ import { contact } from "../data/contact";
                       {stage.deliverables.map((deliverable) => <li>✔ {deliverable}</li>)}
                     </ul>
                   </div>
-                  <a href={`/about#stage-${stage.number}`}>More on this stage</a>
+                  <a href={`/about/#stage-${stage.number}`}>More on this stage</a>
                 </div>
               </details>
             </li>
