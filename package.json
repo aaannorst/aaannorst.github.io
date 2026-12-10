@@ -14,7 +14,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "verify": "astro check && prettier --check . && astro build"
   },
   "dependencies": {
     "astro": "^7.4.13"
