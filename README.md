@@ -2,7 +2,7 @@
 
 This directory contains the minimal Astro prototype for the portfolio.
 
-Requires Node.js 22.23.4 or newer and pnpm.
+Requires Node.js 22.23.4 or newer (`.nvmrc` pins the version used for development) and pnpm.
 
 ```sh
 corepack enable
