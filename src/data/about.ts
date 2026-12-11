@@ -1,6 +1,7 @@
 interface DevelopmentStage {
   number: number;
   title: string;
+  summary: string;
   services: readonly string[];
   deliverables: readonly string[];
 }
@@ -9,24 +10,28 @@ export const developmentStages: readonly DevelopmentStage[] = [
   {
     number: 1,
     title: "Discovery & Strategy",
+    summary: "Clarify goals, users, and scope into a prioritized plan.",
     services: ["Product Development", "Planning"],
     deliverables: ["Product brief", "Prioritized roadmap"],
   },
   {
     number: 2,
     title: "Structure & Experience",
+    summary: "Map content and user journeys before anything is designed.",
     services: ["User eXperience", "Information Architecture"],
     deliverables: ["Site map", "User flows", "Wireframes"],
   },
   {
     number: 3,
     title: "Brand & Creative",
+    summary: "Define a visual identity the product can grow with.",
     services: ["Art Direction", "Identity Design"],
     deliverables: ["Visual identity", "Brand guidelines"],
   },
   {
     number: 4,
     title: "Interface Design",
+    summary: "Design responsive screens and reusable components, mobile first.",
     services: ["Design", "Mobile First", "UI"],
     deliverables: [
       "Responsive interface designs",
@@ -36,6 +41,7 @@ export const developmentStages: readonly DevelopmentStage[] = [
   {
     number: 5,
     title: "Development",
+    summary: "Build a fast, accessible web app from the agreed designs.",
     services: ["Web", "Front-End", "Prompt Engineering"],
     deliverables: [
       "Application source code",
@@ -46,6 +52,8 @@ export const developmentStages: readonly DevelopmentStage[] = [
   {
     number: 6,
     title: "Testing & Quality",
+    summary:
+      "Check functionality and accessibility with automated and manual tests.",
     services: ["Automated Testing", "Quality Assurance"],
     deliverables: [
       "Automated test suite",
@@ -56,6 +64,7 @@ export const developmentStages: readonly DevelopmentStage[] = [
   {
     number: 7,
     title: "Launch & Operations",
+    summary: "Deploy the product and hand it over ready to maintain.",
     services: ["Deployment", "Maintenance"],
     deliverables: [
       "Deployment configuration",

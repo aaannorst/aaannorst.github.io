@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { developmentStages, tools } from "../data/about";
+import ServiceStages from "../components/ServiceStages.astro";
+import { tools } from "../data/about";
 ---
 
 <Layout
@@ -28,7 +29,7 @@ import { developmentStages, tools } from "../data/about";
     </div>
   </section>
   
-  <section class="about-what" aria-labelledby="what-title">
+  <section class="development-stages" aria-labelledby="what-title">
     <div class="content-container">
       <h2 id="what-title">What I do</h2>
       <p>
@@ -37,44 +38,7 @@ import { developmentStages, tools } from "../data/about";
         Deliverables are examples and depend on the project scope.
       </p>
       <h3>Digital Product Development</h3>
-      <div class="stage-column-headings" aria-hidden="true">
-        <span>Stages</span>
-        <span>Services</span>
-        <span>Deliverables (examples)</span>
-      </div>
-      <ol class="stage-list">
-        {
-          developmentStages.map((stage, index) => (
-            <li
-              id={`stage-${stage.number}`}
-              class="stage-step"
-              data-stage={stage.number}
-            >
-              <h3 class="stage-title">
-                <span class="stage-number">{stage.number}</span>
-                <span>{stage.title}</span>
-              </h3>
-              <div class="stage-services">
-                <h4>Services</h4>
-                <ul class="service-list" aria-label={`${stage.title} services`}>
-                  {stage.services.map((service) => <li>{service}</li>)}
-                </ul>
-              </div>
-              {stage.deliverables.length > 0 && (
-                <div class="stage-deliverables">
-                  <h4>Example deliverables</h4>
-                  <ul>
-                    {stage.deliverables.map((deliverable) => <li>✔ {deliverable}</li>)}
-                  </ul>
-                </div>
-              )}
-              {index < developmentStages.length - 1 && (
-                <span class="stage-arrow" aria-hidden="true">↓</span>
-              )}
-            </li>
-          ))
-        }
-      </ol>
+      <ServiceStages variant="full" />
     </div>
   </section>
 

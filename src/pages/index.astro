@@ -2,19 +2,19 @@
 import Layout from "../layouts/Layout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { projects } from "../data/projects";
-import { developmentStages } from "../data/about";
+import ServiceStages from "../components/ServiceStages.astro";
 import { contact } from "../data/contact";
 ---
 
 <Layout title="Portfolio">
-  <section class="home-intro" aria-labelledby="intro-title">
+  <section class="home-hero" aria-labelledby="intro-title">
     <h1 id="intro-title">
       I develop <wbr />
-      <span class="home-intro-specialty">progressive web apps </span>
+      <span class="home-hero-highlight">progressive web apps </span>
       <wbr />
       with superior usability, tested.
     </h1>
-    <div class="home-intro-details">
+    <div class="home-hero-content">
       <p>
         From any stage of development - I'm here to make the user experience feel effortless.
       </p>
@@ -40,53 +40,14 @@ import { contact } from "../data/contact";
   <section aria-labelledby="services-title">
     <div class="content-container">
       <h2 id="services-title">Services</h2>
-      <ol class="service-list service-list--links">
-        {
-          developmentStages.map((stage) => (
-            <li class="stage-step" data-stage={stage.number}>
-              <a href={`/about/#stage-${stage.number}`}>
-                <span class="stage-number">{stage.number}</span>
-                <span>{stage.title}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section aria-labelledby="services-tabs-title">
-    <div class="content-container">
-      <h2 id="services-tabs-title">Services</h2>
-      <ol class="stage-tabs">
-        {
-          developmentStages.map((stage) => (
-            <li class="stage-step" data-stage={stage.number}>
-              <details name="services-stage">
-                <summary>
-                  <span class="stage-number">{stage.number}</span>
-                  <span>{stage.title}</span>
-                </summary>
-                <div class="stage-tabs-panel">
-                  <div>
-                    <h4>Services</h4>
-                    <ul class="service-list" aria-label={`${stage.title} services`}>
-                      {stage.services.map((service) => <li>{service}</li>)}
-                    </ul>
-                  </div>
-                  <div>
-                    <h4>Example deliverables</h4>
-                    <ul class="stage-tabs-deliverables">
-                      {stage.deliverables.map((deliverable) => <li>✔ {deliverable}</li>)}
-                    </ul>
-                  </div>
-                  <a href={`/about/#stage-${stage.number}`}>More on this stage</a>
-                </div>
-              </details>
-            </li>
-          ))
-        }
-      </ol>
+      <p>
+        Projects can start at any stage. Open a stage to see what it covers.
+      </p>
+      <ServiceStages variant="compact" />
+      <p class="services-actions">
+        <a href="/about/#what-title">See the full process</a>
+        <a href={`mailto:${contact.email}`}>Email me about your project</a>
+      </p>
     </div>
   </section>
 </Layout>
