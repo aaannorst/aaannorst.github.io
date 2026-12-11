@@ -73,7 +73,22 @@ import { contact } from "../data/contact";
             <li>
               {tool.icon && (
                 <span class="tool-icon">
-                  <img src={`/icons/tools/${tool.icon}.svg`} alt="" width="40" height="40" />
+                  <img
+                    class:list={[tool.iconOnDark && "tool-icon-light"]}
+                    src={`/icons/tools/${tool.icon}.svg`}
+                    alt=""
+                    width="40"
+                    height="40"
+                  />
+                  {tool.iconOnDark && (
+                    <img
+                      class="tool-icon-dark"
+                      src={`/icons/tools/${tool.iconOnDark}.svg`}
+                      alt=""
+                      width="40"
+                      height="40"
+                    />
+                  )}
                   {tool.trademark && <sup aria-hidden="true">™</sup>}
                 </span>
               )}

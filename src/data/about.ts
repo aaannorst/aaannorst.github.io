@@ -94,6 +94,8 @@ export const developmentStages: readonly DevelopmentStage[] = [
 interface Tool {
   name: string;
   icon?: string;
+  // official variant for dark backgrounds, shown in the dark theme
+  iconOnDark?: string;
   trademark?: boolean;
 }
 
@@ -101,7 +103,7 @@ export const tools: readonly Tool[] = [
   { name: "Python", icon: "python", trademark: true },
   { name: "JavaScript", icon: "javascript" },
   { name: "TypeScript", icon: "typescript" },
-  { name: "Astro", icon: "astro" },
+  { name: "Astro", icon: "astro", iconOnDark: "astro-on-dark" },
   { name: "D3.js", icon: "d3js" },
   { name: "Alpine.js", icon: "alpinejs" },
   { name: "React", icon: "react" },
