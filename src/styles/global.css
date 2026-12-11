@@ -377,17 +377,43 @@ main > section + section {
   font-weight: 600;
 }
 
-/* Email button plus the visible address, for visitors without a mail app */
+/* Label beside a button that shows the address itself, so visitors without a
+   mail app can still read and copy it. Centered until the three-column intro;
+   wraps below on narrow screens. */
 .home-hero-content .home-hero-cta {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1) var(--space-2);
 }
 
-.home-hero-email {
+/* Three columns: the button lines up with the text above it and the label
+   hangs to its left, into the gap and the heading column's free space. */
+@media (min-width: 64rem) {
+  .home-hero-content .home-hero-cta {
+    position: relative;
+    justify-content: flex-start;
+  }
+
+  .home-hero-cta-label {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + var(--space-2));
+    transform: translateY(-50%);
+    white-space: nowrap;
+  }
+}
+
+.home-hero-cta-label {
   font-size: 1rem;
-  user-select: all;
+}
+
+.home-hero-content .home-hero-cta a {
+  min-height: 3.25rem;
+  padding-inline: var(--space-3);
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
 }
 
 /* Primary email action: hero and page-end prompts */
