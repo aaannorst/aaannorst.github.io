@@ -108,8 +108,7 @@ a:hover {
   color: var(--color-accent-hover);
 }
 
-a:not(.project-card-link):hover,
-.navigation-mobile summary:hover {
+a:not(.project-card-link):hover {
   font-weight: 800;
 }
 
@@ -157,17 +156,33 @@ summary:focus-visible {
   border-bottom: 1px solid var(--color-border);
 }
 
+/* Narrow screens: brand and theme toggle on the first row, navigation below. */
 .site-header-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   min-height: 5rem;
+  padding-top: var(--space-1);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "brand toggle"
+    "nav nav";
+  align-items: center;
+}
+
+.brand {
+  grid-area: brand;
+  justify-self: start;
+}
+
+.header-actions {
+  display: contents;
+}
+
+.theme-toggle {
+  grid-area: toggle;
 }
 
 .brand,
-.navigation-mobile summary,
-.navigation-mobile nav a,
-.navigation-desktop a,
+.site-navigation a,
 .site-footer a,
 .project-navigation-link {
   font-size: 1.25rem;
@@ -182,58 +197,30 @@ summary:focus-visible {
   text-decoration: none;
 }
 
-.navigation-mobile summary {
-  min-height: var(--tap-target-min);
-  padding-block: 0.625rem;
-  cursor: pointer;
-  font-weight: 600;
+.site-navigation {
+  grid-area: nav;
+  /* first link's text lines up with the brand */
+  margin-inline-start: calc(-1 * var(--space-1));
+  display: flex;
+  flex-wrap: wrap;
 }
 
-.navigation-mobile summary::marker {
-  content: "/// ";
-}
-
-.navigation-mobile nav {
-  position: absolute;
-  right: var(--space-2);
-  z-index: 5;
-  min-width: 10rem;
-  margin-top: var(--space-1);
-  padding: var(--space-1);
-  display: grid;
-  border: 1px solid var(--color-border);
-  border-radius: 0.25rem;
-  background: var(--color-surface);
-  box-shadow: 0 0.5rem 1.5rem var(--color-shadow);
-}
-
-.navigation-mobile nav a,
-.navigation-desktop a,
+.site-navigation a,
 .site-footer a {
   color: var(--color-text);
   font-weight: 600;
   text-decoration: none;
 }
 
-.navigation-mobile nav a,
-.navigation-desktop a {
+.site-navigation a {
   min-height: var(--tap-target-min);
   padding: var(--space-1);
-}
-
-.navigation-mobile nav a[aria-current],
-.navigation-desktop a[aria-current] {
-  font-weight: 900;
-}
-
-.navigation-desktop {
-  display: none;
-}
-
-.header-actions {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+}
+
+.site-navigation a[aria-current] {
+  font-weight: 900;
 }
 
 .theme-toggle {
@@ -311,8 +298,11 @@ main > section + section {
     gap: var(--space-4);
   }
 
-  .home-hero h1 {
+  .home-hero-heading {
     grid-column: span 2;
+  }
+
+  .home-hero h1 {
     margin-bottom: 0;
   }
 
@@ -375,7 +365,28 @@ main > section + section {
   margin-top: var(--space-3);
 }
 
-.home-hero-content a {
+.home-hero-eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* Email button plus the visible address, for visitors without a mail app */
+.home-hero-content .home-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.home-hero-email {
+  font-size: 1rem;
+  user-select: all;
+}
+
+/* Primary email action: hero and page-end prompts */
+.home-hero-content a,
+.cta-button {
   min-height: var(--tap-target-min);
   padding-inline: var(--space-2);
   display: inline-flex;
@@ -387,9 +398,17 @@ main > section + section {
   font-weight: 600;
 }
 
-.home-hero-content a:hover {
+.home-hero-content a:hover,
+.cta-button:hover {
   background: var(--color-accent-hover);
   color: var(--color-surface);
+}
+
+.about-photo {
+  display: block;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .project-grid {
@@ -412,56 +431,67 @@ main > section + section {
 }
 
 .project-card {
+  position: relative;
   min-width: 0;
-  display: flex;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
   overflow: hidden;
   transition:
     border-color 160ms ease,
-    box-shadow 160ms ease;
+    box-shadow 160ms ease,
+    background-color 160ms ease;
 }
 
 .project-card:hover {
   border-color: var(--color-border-strong);
   box-shadow: 0 0.25rem 0.75rem var(--color-shadow);
+  background-color: var(--color-surface-hover);
 }
 
 .project-card:active {
   box-shadow: 0 0.0625rem 0.25rem var(--color-shadow);
+  background-color: var(--color-surface-pressed);
+}
+
+/* Without an image, the copy row takes the free space. */
+.project-card:not(:has(.project-card-image)) {
+  grid-template-rows: 1fr auto;
 }
 
 .project-card-link {
-  width: 100%;
-  min-width: 0;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
   color: inherit;
   text-decoration: none;
-  transition: background-color 160ms ease;
+}
+
+/* The link's pseudo-element covers the whole card, so the card stays one click target. */
+.project-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.project-card-link:hover {
+  color: inherit;
 }
 
 .project-card-link:focus-visible {
+  outline: none;
+}
+
+.project-card-link:focus-visible::after {
   outline: 3px solid var(--color-focus);
   outline-offset: -3px;
 }
 
-.project-card-link:hover {
-  background-color: var(--color-surface-hover);
-  color: inherit;
-}
-
-.project-card-link:active {
-  background-color: var(--color-surface-pressed);
-}
-
 .project-card-image {
+  display: block;
+  width: 100%;
   aspect-ratio: 3 / 2;
-  display: grid;
-  place-items: center;
+  object-fit: cover;
   border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface-hover);
-  color: var(--color-muted);
 }
 
 .project-card-copy {
@@ -485,6 +515,42 @@ main > section + section {
 .project-navigation-link {
   color: var(--color-accent);
   font-weight: 600;
+}
+
+.project-contact {
+  margin-top: var(--space-5);
+}
+
+/* Previous / next project; stacked on mobile, ends of one row from 40rem */
+.project-pagination {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.project-pagination a {
+  min-height: var(--tap-target-min);
+  display: grid;
+  align-content: center;
+}
+
+.project-pagination-label {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+@media (min-width: 40rem) {
+  .project-pagination {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-pagination-next {
+    grid-column: 2;
+    text-align: end;
+  }
 }
 
 .project-detail-image {
@@ -514,6 +580,9 @@ main > section + section {
 
 .project-source {
   margin: var(--space-3) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   font-weight: 750;
 }
 
@@ -522,18 +591,17 @@ main > section + section {
   margin: var(--space-2) var(--space-3) var(--space-3);
 }
 
-.project-card-link:hover .project-navigation-link,
-.project-card-link:focus-visible .project-navigation-link {
+.project-card:hover .card-link,
+.project-card:has(.project-card-link:focus-visible) .card-link {
   color: var(--color-accent-hover);
 }
 
-.project-card-link:hover .project-navigation-link {
+.project-card:hover .card-link {
   font-weight: 800;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card,
-  .project-card-link {
+  .project-card {
     transition: none;
   }
 }
@@ -581,7 +649,7 @@ main > section + section {
   border-radius: var(--space-1);
 }
 
-/* Home page: stages as horizontal stripes that open one at a time */
+/* Home page: stages as horizontal stripes; each summary stays visible when collapsed */
 .stage-disclosures {
   margin: 0;
   padding: 0;
@@ -629,6 +697,31 @@ main > section + section {
   transform: rotate(-135deg);
 }
 
+/* Title above the one-line summary; side by side on wide screens */
+.stage-summary-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage-disclosures summary .stage-summary {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+@media (min-width: 64rem) {
+  .stage-summary-text {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  /* fixed title column so the summaries line up */
+  .stage-summary-text > :first-child {
+    flex: 0 0 15rem;
+  }
+}
+
 .stage-disclosure-panel {
   padding: 0 var(--space-2) var(--space-2);
   display: grid;
@@ -647,6 +740,11 @@ main > section + section {
 
 .stage-heading .stage-summary {
   margin-top: var(--space-1);
+}
+
+.projects-actions {
+  margin: var(--space-3) 0 0;
+  text-align: end;
 }
 
 .services-actions {
@@ -668,8 +766,7 @@ main > section + section {
     padding-inline-start: calc(var(--space-1) + 3rem + var(--space-1));
   }
 
-  .stage-disclosure-panel > a,
-  .stage-disclosure-panel > .stage-summary {
+  .stage-disclosure-panel > a {
     grid-column: 1 / -1;
   }
 }
@@ -907,8 +1004,10 @@ main > section + section {
   margin-top: var(--space-4);
 }
 
+/* Email is the primary contact: first, on its own row on mobile, heavier */
 .site-footer .footer-email {
   grid-column: 1 / -1;
+  font-weight: 800;
 }
 
 .site-footer a {
@@ -944,16 +1043,24 @@ main > section + section {
 
 /* Switch navigation and footer layout at the 48rem breakpoint. */
 @media (min-width: 48rem) {
-  .navigation-mobile {
-    display: none;
+  .site-header-content {
+    padding-top: 0;
+    display: flex;
+    justify-content: space-between;
   }
 
-  .navigation-desktop {
+  .header-actions {
     display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .site-navigation {
+    margin-inline-start: 0;
     gap: var(--space-3);
   }
 
-  .navigation-desktop a {
+  .site-navigation a {
     padding: var(--space-1) 0;
   }
 

@@ -5,8 +5,16 @@ export interface Project {
   technologies: string[];
   tags: string[];
   repoUrl?: string;
+  liveUrl?: string;
+  year?: number;
   role?: string;
   status?: string;
+  // shown on the homepage
+  featured?: boolean;
+  // concise evidence for the detail page; each renders only when filled in
+  problem?: string;
+  contribution?: string[];
+  outcome?: string;
   image?: {
     src: string;
     alt: string;
@@ -16,32 +24,35 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "szoterkep",
-    title: "Project - SzóTérKép®",
+    title: "SzóTérKép®",
     description:
       "An interactive Graph-of-Words* of the Hungarian language with custom (text) comparisons and metrics",
-    technologies: ["NodeJS", "Python", "React"],
+    technologies: ["Node.js", "Python", "React"],
     tags: ["Data Science", "Graph Theory", "Linguistics"],
+    featured: true,
   },
   {
     slug: "portfolio",
     title: "This Portfolio",
     description:
       "Brief development docs of this webpage, guidelines, design decisions",
-    technologies: ["Astro", "AlpineJS", "GitHub Pages"],
+    technologies: ["Astro", "Alpine.js", "GitHub Pages"],
     tags: ["Blog", "Portfolio", "QA"],
+    featured: true,
   },
   {
     slug: "job-search",
-    title: "Job Search on GoogleMaps",
-    description: "Interactive job search powered by GoogleMaps API",
-    technologies: ["Python", "TypeScript", "React", "GoogleMaps API"],
+    title: "Job Search on Google Maps",
+    description: "Interactive job search powered by the Google Maps API",
+    technologies: ["Python", "TypeScript", "React", "Google Maps API"],
     tags: ["Job Search", "maps", "service"],
+    featured: true,
   },
   {
     slug: "webscraping",
     title: "Webscraping with Python for data visualization",
     description: "Automated infographics generation, with trained AI agent",
-    technologies: ["Python", "D3js", "React"],
+    technologies: ["Python", "D3.js", "React"],
     tags: ["Web", "Data Visualization", "Analytics"],
   },
 ] as const;

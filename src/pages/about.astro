@@ -1,7 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ServiceStages from "../components/ServiceStages.astro";
-import { tools } from "../data/about";
+import { about, tools } from "../data/about";
+import { contact } from "../data/contact";
 ---
 
 <Layout
@@ -11,43 +12,58 @@ import { tools } from "../data/about";
   <section class="page-intro" aria-labelledby="about-title">
     <div class="content-container">
       <h1 id="about-title">About</h1>
-      <p>
-        From any stage of development - I'm here to make the user experience feel effortless.
-      </p>
+      {about.intro && <p>{about.intro}</p>}
     </div>
-  </section>  
-  
+  </section>
+
   <section aria-labelledby="who-title">
     <div class="content-container">
       <h2 id="who-title">Who I am</h2>
+      {
+        about.photo && (
+          <img
+            class="about-photo"
+            src={about.photo.src}
+            alt={about.photo.alt}
+            width="160"
+            height="160"
+          />
+        )
+      }
       <p>
-        I'm a web developer passionate about creating seamless user experiences. 
+        I'm a web developer passionate about creating seamless user experiences.
       </p>
       <p>
-        <b>aaannorst</b> is <b>Áron Sánta</b>, sorted. 
+        <b>aaannorst</b> is <b>Áron Sánta</b>, sorted.
       </p>
-    </div>
-  </section>
-  
-  <section class="development-stages" aria-labelledby="what-title">
-    <div class="content-container">
-      <h2 id="what-title">What I do</h2>
-      <p>
-        Explore the services and stages involved in digital product development.
-        Projects can begin at different stages and revisit them as needed.
-        Deliverables are examples and depend on the project scope.
-      </p>
-      <h3>Digital Product Development</h3>
-      <ServiceStages variant="full" />
+      {about.location && <p>Based in {about.location}.</p>}
+      {
+        about.projectTypes && about.projectTypes.length > 0 && (
+          <>
+            <h3 id="project-types-title">Projects I take on</h3>
+            <ul aria-labelledby="project-types-title">
+              {about.projectTypes.map((type) => (
+                <li>{type}</li>
+              ))}
+            </ul>
+          </>
+        )
+      }
     </div>
   </section>
 
   <section aria-labelledby="how-title">
     <div class="content-container">
       <h2 id="how-title">How I work</h2>
-      <p>
-        tekszt
-      </p>
+      {
+        about.howIWork && about.howIWork.length > 0 && (
+          <ul>
+            {about.howIWork.map((principle) => (
+              <li>{principle}</li>
+            ))}
+          </ul>
+        )
+      }
     </div>
     <div class="content-container">
       <h3 id="tools-title">Tools used</h3>
@@ -69,11 +85,25 @@ import { tools } from "../data/about";
     </div>
   </section>
 
-  <section aria-labelledby="why-title">
+  <section class="development-stages" aria-labelledby="what-title">
     <div class="content-container">
-      <h2 id="why-title">Why choose me?</h2>
+      <h2 id="what-title">What I do</h2>
       <p>
-        I bring a unique blend of creativity and technical expertise to every project, ensuring high-quality results and seamless user experiences.
+        Explore the services and stages involved in digital product development.
+        Projects can begin at different stages and revisit them as needed.
+        Deliverables are examples and depend on the project scope.
+      </p>
+      <h3>Digital Product Development</h3>
+      <ServiceStages variant="full" />
+    </div>
+  </section>
+
+  <section aria-labelledby="about-contact-title">
+    <div class="content-container">
+      <h2 id="about-contact-title">Start a project</h2>
+      <p>Tell me where your project stands and what you need next.</p>
+      <p>
+        <a class="cta-button" href={`mailto:${contact.email}`}>Email me</a>
       </p>
     </div>
   </section>

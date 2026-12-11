@@ -2,7 +2,7 @@
 import { developmentStages } from "../data/about";
 
 interface Props {
-  // compact: one stage open at a time (Home); full: every stage expanded (About)
+  // compact: collapsible stages with their summary always visible (Home); full: every stage expanded (About)
   variant: "compact" | "full";
 }
 
@@ -14,13 +14,15 @@ const { variant } = Astro.props;
     <ol class="stage-disclosures">
       {developmentStages.map((stage) => (
         <li class="stage-step" data-stage={stage.number}>
-          <details name="services-stage">
+          <details>
             <summary>
               <span class="stage-number">{stage.number}</span>
-              <span>{stage.title}</span>
+              <span class="stage-summary-text">
+                <span>{stage.title}</span>
+                <span class="stage-summary">{stage.summary}</span>
+              </span>
             </summary>
             <div class="stage-disclosure-panel">
-              <p class="stage-summary">{stage.summary}</p>
               <div>
                 <h3>Services</h3>
                 <ul

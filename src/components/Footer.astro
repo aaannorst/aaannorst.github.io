@@ -7,6 +7,23 @@ import { contact } from "../data/contact";
     <h2>Let's connect!</h2>
 
     <nav aria-label="Contact and external links">
+      <a class="footer-email" href={`mailto:${contact.email}`}>
+        <svg
+          class="footer-icon"
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 24 24"
+        >
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3 5h18v14H3zM3 6l9 7 9-7"></path>
+        </svg>
+        {contact.email}
+      </a>
       <a href={contact.github} rel="me">
         <svg
           class="footer-icon"
@@ -34,23 +51,6 @@ import { contact } from "../data/contact";
           ></path>
         </svg>
         LinkedIn
-      </a>
-      <a class="footer-email" href={`mailto:${contact.email}`}>
-        <svg
-          class="footer-icon"
-          aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 24 24"
-        >
-          <path
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M3 5h18v14H3zM3 6l9 7 9-7"></path>
-        </svg>
-        {contact.email}
       </a>
     </nav>
   </div>

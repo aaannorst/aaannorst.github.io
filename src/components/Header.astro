@@ -18,20 +18,8 @@ const currentPage = (href: string) => {
     <a class="brand" href="/">aaannorst</a>
 
     <div class="header-actions">
-      <details class="navigation-mobile">
-        <summary>menu</summary>
-        <nav aria-label="Primary navigation">
-          {
-            navItems.map((item) => (
-              <a href={item.href} aria-current={currentPage(item.href)}>
-                {item.label}
-              </a>
-            ))
-          }
-        </nav>
-      </details>
-
-      <nav class="navigation-desktop" aria-label="Primary navigation">
+      <!-- always visible: a second row on narrow screens, inline from 48rem -->
+      <nav class="site-navigation" aria-label="Primary navigation">
         {
           navItems.map((item) => (
             <a href={item.href} aria-current={currentPage(item.href)}>
@@ -120,26 +108,5 @@ const currentPage = (href: string) => {
     });
 
     systemDark.addEventListener("change", sync);
-  }
-</script>
-
-<!-- close the <details> menu on link activation and Escape -->
-<script>
-  const mobileNavigation = document.querySelector(".navigation-mobile");
-
-  if (mobileNavigation instanceof HTMLDetailsElement) {
-    mobileNavigation.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest("nav a")) {
-        mobileNavigation.open = false;
-      }
-    });
-
-    mobileNavigation.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && mobileNavigation.open) {
-        event.preventDefault();
-        mobileNavigation.open = false;
-        mobileNavigation.querySelector("summary")?.focus();
-      }
-    });
   }
 </script>

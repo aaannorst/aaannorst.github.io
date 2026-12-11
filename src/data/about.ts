@@ -1,3 +1,21 @@
+// About page copy; each optional field renders only when filled in
+interface AboutContent {
+  // placeholder: one line that differs from the homepage tagline
+  intro?: string;
+  photo?: { src: string; alt: string };
+  location?: string;
+  projectTypes?: readonly string[];
+  howIWork?: readonly string[];
+}
+
+export const about: AboutContent = {
+  intro: undefined,
+  photo: undefined,
+  location: undefined,
+  projectTypes: undefined,
+  howIWork: undefined,
+};
+
 interface DevelopmentStage {
   number: number;
   title: string;
@@ -84,12 +102,12 @@ export const tools: readonly Tool[] = [
   { name: "JavaScript", icon: "javascript" },
   { name: "TypeScript", icon: "typescript" },
   { name: "Astro", icon: "astro" },
-  { name: "D3js", icon: "d3js" },
-  { name: "AlpineJS", icon: "alpinejs" },
+  { name: "D3.js", icon: "d3js" },
+  { name: "Alpine.js", icon: "alpinejs" },
   { name: "React", icon: "react" },
-  { name: "git", icon: "git" },
-  { name: "PlayWright", icon: "playwright" },
-  { name: "NodeJS", icon: "nodejs" },
+  { name: "Git", icon: "git" },
+  { name: "Playwright", icon: "playwright" },
+  { name: "Node.js", icon: "nodejs" },
   // linux
   // FreeCAD
   // blender

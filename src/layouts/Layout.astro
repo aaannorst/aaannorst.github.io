@@ -4,16 +4,19 @@ import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 
 interface Props {
+  // page name, shown as "<title> | aaannorst"
   title?: string;
+  // full document title, replacing the "<title> | aaannorst" pattern (homepage)
+  pageTitle?: string;
   description?: string;
 }
 
 const {
-  title = "Portfolio",
+  title,
+  pageTitle: fullTitle,
   description = "I help product teams and independent creators turn early-stage ideas into clear, usable web applications.",
 } = Astro.props;
-const pageTitle =
-  title === "Portfolio" ? "aaannorst | Portfolio" : `${title} | aaannorst`;
+const pageTitle = fullTitle ?? (title ? `${title} | aaannorst` : "aaannorst");
 const canonicalUrl = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).href
   : undefined;
@@ -49,6 +52,7 @@ const canonicalUrl = Astro.site
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <title>{pageTitle}</title>
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>

@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { projects } from "../../data/projects";
+import { contact } from "../../data/contact";
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -10,12 +11,16 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+
+const index = projects.findIndex((item) => item.slug === project.slug);
+const previousProject = index > 0 ? projects[index - 1] : undefined;
+const nextProject = projects[index + 1];
 ---
 
 <Layout title={project.title} description={project.description}>
   <div class="content-container">
     <p class="project-back-link">
-      <a class="project-navigation-link" href="/projects/">&lt; Projects</a>
+      <a class="project-navigation-link" href="/projects/"><span aria-hidden="true">← </span>Projects</a>
     </p>
     <article aria-labelledby="project-title">
       <h1 id="project-title">{project.title}</h1>
@@ -25,8 +30,14 @@ const { project } = Astro.props;
           <img src={project.image.src} alt={project.image.alt} />
         </figure>
       )}
-      {(project.role || project.status) && (
+      {(project.role || project.status || project.year) && (
         <dl class="project-meta">
+          {project.year && (
+            <div>
+              <dt>Year</dt>
+              <dd>{project.year}</dd>
+            </div>
+          )}
           {project.role && (
             <div>
               <dt>Role</dt>
@@ -41,9 +52,30 @@ const { project } = Astro.props;
           )}
         </dl>
       )}
-      {project.repoUrl && (
+      {project.problem && (
+        <section aria-labelledby="problem-title">
+          <h2 id="problem-title">Problem</h2>
+          <p>{project.problem}</p>
+        </section>
+      )}
+      {project.contribution && project.contribution.length > 0 && (
+        <section aria-labelledby="contribution-title">
+          <h2 id="contribution-title">What I did</h2>
+          <ul>
+            {project.contribution.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      )}
+      {project.outcome && (
+        <section aria-labelledby="outcome-title">
+          <h2 id="outcome-title">Outcome</h2>
+          <p>{project.outcome}</p>
+        </section>
+      )}
+      {(project.liveUrl || project.repoUrl) && (
         <p class="project-source">
-          <a href={project.repoUrl}>View source on GitHub</a>
+          {project.liveUrl && <a href={project.liveUrl}>View the live project</a>}
+          {project.repoUrl && <a href={project.repoUrl}>View source on GitHub</a>}
         </p>
       )}
       <ul class="tag-list tag-list--topics" aria-label="Project topics">
@@ -56,5 +88,29 @@ const { project } = Astro.props;
         {project.technologies.map((technology) => <li>{technology}</li>)}
       </ul>
     </article>
+
+    <section class="project-contact" aria-labelledby="project-contact-title">
+      <h2 id="project-contact-title">Start a project</h2>
+      <p>
+        <a class="cta-button" href={`mailto:${contact.email}`}>Email me</a>
+      </p>
+    </section>
+
+    {(previousProject || nextProject) && (
+      <nav class="project-pagination" aria-label="More projects">
+        {previousProject && (
+          <a class="project-navigation-link" href={`/projects/${previousProject.slug}/`} rel="prev">
+            <span class="project-pagination-label">Previous:</span>{" "}
+            <span><span aria-hidden="true">← </span>{previousProject.title}</span>
+          </a>
+        )}
+        {nextProject && (
+          <a class="project-navigation-link project-pagination-next" href={`/projects/${nextProject.slug}/`} rel="next">
+            <span class="project-pagination-label">Next:</span>{" "}
+            <span>{nextProject.title}<span aria-hidden="true"> →</span></span>
+          </a>
+        )}
+      </nav>
+    )}
   </div>
 </Layout>

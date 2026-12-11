@@ -13,17 +13,27 @@ const ProjectTitle = headingLevel === 2 ? "h2" : "h3";
 const titleId = `project-${project.slug}`;
 ---
 
+<!-- stretched link: only the title is the link's name; its ::after covers the card -->
 <article class="project-card" aria-labelledby={titleId}>
-  <a class="project-card-link" href={`/projects/${project.slug}/`}>
-    <div class="project-card-image" aria-hidden="true">
-      <span>Project image</span>
-    </div>
-    <div class="project-card-copy">
-      <ProjectTitle id={titleId}>{project.title}</ProjectTitle>
-      <p>{project.description}</p>
-    </div>
-    <span class="card-link project-navigation-link">
-      View project &gt;
-    </span>
-  </a>
+  {
+    project.image && (
+      <img
+        class="project-card-image"
+        src={project.image.src}
+        alt=""
+        loading="lazy"
+      />
+    )
+  }
+  <div class="project-card-copy">
+    <ProjectTitle id={titleId}>
+      <a class="project-card-link" href={`/projects/${project.slug}/`}>
+        {project.title}
+      </a>
+    </ProjectTitle>
+    <p>{project.description}</p>
+  </div>
+  <span class="card-link project-navigation-link" aria-hidden="true">
+    View project &gt;
+  </span>
 </article>

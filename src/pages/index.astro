@@ -4,36 +4,62 @@ import ProjectCard from "../components/ProjectCard.astro";
 import { projects } from "../data/projects";
 import ServiceStages from "../components/ServiceStages.astro";
 import { contact } from "../data/contact";
+
+// structured data so search engines connect the name, handle, and profiles
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Áron Sánta",
+  alternateName: "aaannorst",
+  jobTitle: "Web developer",
+  url: Astro.site?.href,
+  sameAs: [contact.github, contact.linkedin],
+};
 ---
 
-<Layout title="Portfolio">
+<Layout pageTitle="Áron Sánta (aaannorst) – Web developer: UX, front end, QA">
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(person)}
+  />
   <section class="home-hero" aria-labelledby="intro-title">
-    <h1 id="intro-title">
-      I develop <wbr />
-      <span class="home-hero-highlight">progressive web apps </span>
-      <wbr />
-      with superior usability, tested.
-    </h1>
+    <div class="home-hero-heading">
+      <p class="home-hero-eyebrow">Áron Sánta · Web developer</p>
+      <h1 id="intro-title">
+        I turn early-stage ideas into <wbr />
+        <span class="home-hero-highlight">clear, usable web applications</span>.
+      </h1>
+    </div>
     <div class="home-hero-content">
       <p>
-        From any stage of development - I'm here to make the user experience feel effortless.
+        For product teams and independent creators: information architecture,
+        user-focused development, and quality assurance, from any stage of
+        development.
       </p>
-      <p>
+      <p class="home-hero-cta">
         <a href={`mailto:${contact.email}`}>Email me</a>
+        <span class="home-hero-email">{contact.email}</span>
       </p>
     </div>
   </section>
 
   <section aria-labelledby="projects-title">
     <div class="content-container">
-      <h2 id="projects-title">Projects</h2>
+      <h2 id="projects-title">Selected projects</h2>
       <div class="project-grid">
         {
-          projects.map((project) => (
-            <ProjectCard project={project} headingLevel={3} />
-          ))
+          projects
+            .filter((project) => project.featured)
+            .map((project) => (
+              <ProjectCard project={project} headingLevel={3} />
+            ))
         }
       </div>
+      <p class="projects-actions">
+        <a class="project-navigation-link" href="/projects/">All projects &gt;</a>
+      </p>
     </div>
   </section>
 
@@ -41,7 +67,7 @@ import { contact } from "../data/contact";
     <div class="content-container">
       <h2 id="services-title">Services</h2>
       <p>
-        Projects can start at any stage. Open a stage to see what it covers.
+        Projects can start at any stage. Open a stage to see its services and example deliverables.
       </p>
       <ServiceStages variant="compact" />
       <p class="services-actions">
