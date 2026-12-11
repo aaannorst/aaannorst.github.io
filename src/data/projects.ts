@@ -29,6 +29,7 @@ export const projects: Project[] = [
       "An interactive Graph-of-Words* of the Hungarian language with custom (text) comparisons and metrics",
     technologies: ["Node.js", "Python", "React"],
     tags: ["Data Science", "Graph Theory", "Linguistics"],
+    repoUrl: "https://github.com/aaannorst/SzoTerKep",
     featured: true,
   },
   {
