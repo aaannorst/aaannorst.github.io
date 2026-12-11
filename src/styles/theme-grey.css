@@ -1,0 +1,16 @@
+/* Grey theme: softer greys in both light and dark. Development only, toggled by
+   the commented import in Layout.astro. Overrides the tokens in global.css. */
+:root {
+  --color-surface: light-dark(#ececea, #222222);
+  --color-surface-hover: light-dark(#e2e2e0, #2c2c2c);
+  --color-surface-pressed: light-dark(#d8d8d6, #363636);
+  --color-text: light-dark(#222222, #e4e4e4);
+  --color-muted: light-dark(#545454, #a6a6a6);
+  --color-border: light-dark(#c4c4c2, #444444);
+  --color-border-strong: light-dark(#868684, #747474);
+  --color-accent: light-dark(#363636, #d4d4d4);
+  --color-accent-hover: light-dark(#1b1b1b, #f0f0f0);
+  --color-focus: light-dark(#1b1b1b, #f0f0f0);
+  --color-on-accent: light-dark(#f4f4f2, #222222);
+  --color-footer-surface: light-dark(#2a2a2a, #161616);
+}
