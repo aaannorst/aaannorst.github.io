@@ -458,15 +458,34 @@ main > section + section {
 }
 
 /* Fibonacci column counts: 1, 2, 3 for now; 5 and 8 are planned for larger collections. */
+/* A lone card on the last row spans the row and is centered at one column's width. */
 @media (min-width: 40rem) {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-grid > :last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--space-2)) / 2);
   }
 }
 
 @media (min-width: 64rem) {
   .project-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .project-grid > :last-child:nth-child(2n + 1) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .project-grid > :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 2 * var(--space-2)) / 3);
   }
 }
 
