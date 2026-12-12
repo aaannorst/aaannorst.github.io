@@ -123,6 +123,10 @@ export const tools: readonly Tool[] = [
   { name: "Git", icon: "git" },
   { name: "Playwright", icon: "playwright" },
   { name: "Node.js", icon: "nodejs" },
+  // icons to add
+  { name: "TensorFlow" },
+  { name: "Claude Code" },
+  { name: "GitHub Copilot" },
   // linux
   // FreeCAD
   // blender
