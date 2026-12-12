@@ -11,17 +11,21 @@ interface Props {
   // full document title, replacing the "<title> | aaannorst" pattern (homepage)
   pageTitle?: string;
   description?: string;
+  // error pages: no canonical URL and kept out of search results
+  noindex?: boolean;
 }
 
 const {
   title,
   pageTitle: fullTitle,
+  noindex = false,
   description = "I help product teams and independent creators turn early-stage ideas into clear, usable web applications.",
 } = Astro.props;
 const pageTitle = fullTitle ?? (title ? `${title} | aaannorst` : "aaannorst");
-const canonicalUrl = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site).href
-  : undefined;
+const canonicalUrl =
+  Astro.site && !noindex
+    ? new URL(Astro.url.pathname, Astro.site).href
+    : undefined;
 ---
 
 <!doctype html>
@@ -49,6 +53,7 @@ const canonicalUrl = Astro.site
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

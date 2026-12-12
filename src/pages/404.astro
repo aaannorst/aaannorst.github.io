@@ -3,7 +3,11 @@ import Layout from "../layouts/Layout.astro";
 import { contact } from "../data/contact";
 ---
 
-<Layout title="Page not found" description="This page does not exist.">
+<Layout
+  title="Page not found"
+  description="This page does not exist."
+  noindex
+>
   <section class="page-intro" aria-labelledby="not-found-title">
     <div class="content-container">
       <h1 id="not-found-title">Oops! Page not found :/</h1>
