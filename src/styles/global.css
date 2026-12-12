@@ -557,9 +557,11 @@ main > section + section {
   padding: var(--space-3) var(--space-3) 0;
 }
 
+/* Card titles share one size whatever their heading level (h2 on Projects, h3 on Home). */
 .project-card h2,
 .project-card h3 {
   margin: 0 0 var(--space-1);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
 }
 
 .project-card p {
