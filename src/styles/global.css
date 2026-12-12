@@ -686,20 +686,46 @@ main > section + section {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: var(--space-1);
+  gap: var(--space-2);
   list-style: none;
 }
 
+/* Neutral frame with a colored leading edge; the tint deepens on hover and when open */
 .stage-disclosures details {
-  border: 2px solid var(--stage-color);
+  border: 1px solid var(--color-border);
+  border-inline-start: 4px solid var(--stage-color);
   border-radius: var(--space-1);
   background: var(--color-surface);
   background: color-mix(in srgb, var(--stage-color) 7%, var(--color-surface));
 }
 
+.stage-disclosures details[open] {
+  background: color-mix(in srgb, var(--stage-color) 12%, var(--color-surface));
+}
+
+.stage-disclosures summary:hover {
+  background: color-mix(in srgb, var(--stage-color) 18%, var(--color-surface));
+}
+
+/* Line in the gap linking each number circle to the next one, so the stages read as one process */
+.stage-disclosures > li {
+  position: relative;
+}
+
+.stage-disclosures > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(4px + var(--space-1) + 1.5rem - 1px);
+  width: 2px;
+  height: var(--space-2);
+  background: var(--stage-color);
+}
+
 .stage-disclosures summary {
   min-height: var(--tap-target-min);
   padding: var(--space-1);
+  border-radius: calc(var(--space-1) - 1px);
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -790,6 +816,13 @@ main > section + section {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Decorative check mark, hidden from screen readers (empty alternative text) */
+.stage-deliverables-list li::before,
+.stage-deliverables li::before {
+  content: "✔ ";
+  content: "✔ " / "";
 }
 
 @media (min-width: 40rem) {

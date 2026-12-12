@@ -24,7 +24,7 @@ const { variant } = Astro.props;
             </summary>
             <div class="stage-disclosure-panel">
               <div>
-                <h3>Services</h3>
+                <h3>Services in this stage</h3>
                 <ul
                   class="service-list stage-service-list"
                   aria-label={`${stage.title} services`}
@@ -38,11 +38,13 @@ const { variant } = Astro.props;
                 <h3>Example deliverables</h3>
                 <ul class="stage-deliverables-list">
                   {stage.deliverables.map((deliverable) => (
-                    <li>✔ {deliverable}</li>
+                    <li>{deliverable}</li>
                   ))}
                 </ul>
               </div>
-              <a href={`/about/#stage-${stage.number}`}>More on this stage</a>
+              <a href={`/about/#stage-${stage.number}`}>
+                More on this stage<span aria-hidden="true"> →</span>
+              </a>
             </div>
           </details>
         </li>
@@ -85,7 +87,7 @@ const { variant } = Astro.props;
                 <h4>Example deliverables</h4>
                 <ul>
                   {stage.deliverables.map((deliverable) => (
-                    <li>✔ {deliverable}</li>
+                    <li>{deliverable}</li>
                   ))}
                 </ul>
               </div>
