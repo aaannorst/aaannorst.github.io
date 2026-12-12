@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { projects } from "../../data/projects";
-import { contact } from "../../data/contact";
+import EmailLink from "../../components/EmailLink.astro";
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -92,7 +92,7 @@ const nextProject = projects[index + 1];
     <section class="project-contact" aria-labelledby="project-contact-title">
       <h2 id="project-contact-title">Start a project</h2>
       <p>
-        <a class="cta-button" href={`mailto:${contact.email}`}>Email me</a>
+        <EmailLink class="cta-button">Email me</EmailLink>
       </p>
     </section>
 

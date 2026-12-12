@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import ServiceStages from "../components/ServiceStages.astro";
 import { about, tools } from "../data/about";
-import { contact } from "../data/contact";
+import EmailLink from "../components/EmailLink.astro";
 ---
 
 <Layout
@@ -118,7 +118,7 @@ import { contact } from "../data/contact";
       <h2 id="about-contact-title">Start a project</h2>
       <p>Tell me where your project stands and what you need next.</p>
       <p>
-        <a class="cta-button" href={`mailto:${contact.email}`}>Email me</a>
+        <EmailLink class="cta-button">Email me</EmailLink>
       </p>
     </div>
   </section>

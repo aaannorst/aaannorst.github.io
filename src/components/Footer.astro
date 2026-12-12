@@ -1,5 +1,6 @@
 ---
 import { contact } from "../data/contact";
+import EmailLink from "./EmailLink.astro";
 ---
 
 <footer id="contact" class="site-footer">
@@ -7,7 +8,7 @@ import { contact } from "../data/contact";
     <h2>Contact</h2>
 
     <nav aria-label="Contact and external links">
-      <a class="footer-email" href={`mailto:${contact.email}`}>
+      <EmailLink class="footer-email" showAddress>
         <svg
           class="footer-icon"
           aria-hidden="true"
@@ -22,8 +23,7 @@ import { contact } from "../data/contact";
             stroke-linejoin="round"
             d="M3 5h18v14H3zM3 6l9 7 9-7"></path>
         </svg>
-        {contact.email}
-      </a>
+      </EmailLink>
       <a href={contact.github} rel="me">
         <svg
           class="footer-icon"

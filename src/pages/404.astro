@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { contact } from "../data/contact";
+import EmailLink from "../components/EmailLink.astro";
 ---
 
 <Layout
@@ -17,7 +17,7 @@ import { contact } from "../data/contact";
       </p>
       <p>
         Looking for something specific?
-        <a class="cta-button" href={`mailto:${contact.email}`}>Email me</a>
+        <EmailLink class="cta-button">Email me</EmailLink>
       </p>
     </div>
   </section>

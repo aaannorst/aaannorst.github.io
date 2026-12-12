@@ -4,6 +4,7 @@ import ProjectCard from "../components/ProjectCard.astro";
 import { projects } from "../data/projects";
 import ServiceStages from "../components/ServiceStages.astro";
 import { contact } from "../data/contact";
+import EmailLink from "../components/EmailLink.astro";
 
 // structured data so search engines connect the name, handle, and profiles
 const person = {
@@ -34,12 +35,12 @@ const person = {
     </div>
     <div class="home-hero-content">
       <p>
-        Information architecture, user-focused development, and quality
+        Information architecture, <wbr>user-focused development, <wbr>and quality
         assurance for product teams and independent creators.
       </p>
       <p class="home-hero-cta">
         <span class="home-hero-cta-label">Email me at</span>
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <EmailLink showAddress />
       </p>
     </div>
   </section>
@@ -71,7 +72,7 @@ const person = {
       <ServiceStages variant="compact" />
       <p class="services-actions">
         <a href="/about/#what-title">See the full process</a>
-        <a href={`mailto:${contact.email}`}>Email me about your project</a>
+        <EmailLink>Email me about your project</EmailLink>
       </p>
     </div>
   </section>

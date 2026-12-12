@@ -1,0 +1,25 @@
+---
+// Email link written as HTML character references, so the address and mailto:
+// never appear as plain text in the page source. Browsers and screen readers
+// show the normal address, and the link works without JavaScript.
+import { contact } from "../data/contact";
+
+interface Props {
+  class?: string;
+  // append the address after the slot content as the visible link text
+  showAddress?: boolean;
+}
+
+const { class: className, showAddress = false } = Astro.props;
+
+const encode = (text: string) =>
+  Array.from(text, (character) => `&#${character.codePointAt(0)};`).join("");
+
+const content = Astro.slots.has("default")
+  ? await Astro.slots.render("default")
+  : "";
+const classAttribute = className ? ` class="${className}"` : "";
+const link = `<a${classAttribute} href="${encode(`mailto:${contact.email}`)}">${content}${showAddress ? encode(contact.email) : ""}</a>`;
+---
+
+<Fragment set:html={link} />
