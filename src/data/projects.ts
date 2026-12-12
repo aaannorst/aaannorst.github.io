@@ -24,7 +24,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "szoterkep",
-    title: "SzóTérKép®",
+    title: "SzóTérKép",
     description:
       "An interactive Graph-of-Words* of the Hungarian language with custom (text) comparisons and metrics",
     technologies: ["Node.js", "Python", "React"],
@@ -37,8 +37,8 @@ export const projects: Project[] = [
     title: "This Portfolio",
     description:
       "Brief development docs of this webpage, guidelines, design decisions",
-    technologies: ["Astro", "Alpine.js", "GitHub Pages"],
-    tags: ["Blog", "Portfolio", "QA"],
+    technologies: ["Astro"],
+    tags: ["Accessibility", "Portfolio", "QA"],
     featured: true,
   },
   {
