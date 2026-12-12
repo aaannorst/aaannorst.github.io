@@ -363,6 +363,9 @@ main > section + section {
 .home-hero-content p {
   max-width: 38rem;
   margin: 0;
+  /* centered below the three-column intro */
+  margin-inline: auto;
+  /* text-align: center; */
   color: var(--color-muted);
   font-size: clamp(1.125rem, 3vw, 1.375rem);
 }
@@ -391,6 +394,11 @@ main > section + section {
 /* Three columns: the button lines up with the text above it and the label
    hangs to its left, into the gap and the heading column's free space. */
 @media (min-width: 64rem) {
+  .home-hero-content p {
+    margin-inline: 0;
+    text-align: start;
+  }
+
   .home-hero-content .home-hero-cta {
     position: relative;
     justify-content: flex-start;
@@ -786,6 +794,10 @@ main > section + section {
   gap: var(--space-2);
 }
 
+.stage-disclosure-panel > a {
+  justify-self: end;
+}
+
 .stage-disclosure-panel h3 {
   margin: 0 0 var(--space-1);
   font-size: 1rem;
@@ -802,7 +814,7 @@ main > section + section {
 
 .projects-actions {
   margin: var(--space-3) 0 0;
-  text-align: end;
+  text-align: center;
 }
 
 .services-actions {
