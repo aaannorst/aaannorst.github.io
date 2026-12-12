@@ -88,6 +88,20 @@ h3 {
   font-size: clamp(1.25rem, 2vw, 1.5rem);
 }
 
+/* Avoid a single word alone on the last line: balanced headings, prettier paragraphs. */
+h1,
+h2,
+h3,
+h4,
+.page-intro p {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
 body {
   min-height: 100vh;
   margin: 0;
