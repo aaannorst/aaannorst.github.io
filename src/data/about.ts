@@ -9,11 +9,24 @@ interface AboutContent {
 }
 
 export const about: AboutContent = {
-  intro: undefined,
-  photo: undefined,
-  location: undefined,
+  intro:
+    "I'm an open-minded developer whose main goal is highly usable, community-backed open-source software with a seamless user experience.",
+  // temporary: GitHub avatar until a dedicated photo exists
+  photo: {
+    src: "https://avatars.githubusercontent.com/u/2399955?v=4",
+    alt: "A beam of white light spreading into a rainbow spectrum on a black background",
+  },
+  location: "the Netherlands (Central European Time)",
+  // to be announced
   projectTypes: undefined,
-  howIWork: undefined,
+  howIWork: [
+    "Usability and accessibility first",
+    "Mobile first, from the first sketch",
+    "Open source where possible",
+    "Community feedback shapes the product",
+    "Tested before it ships",
+    "Modern tooling, AI included, where it helps",
+  ],
 };
 
 interface DevelopmentStage {
