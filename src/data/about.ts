@@ -3,18 +3,23 @@ import portrait from "../assets/aron-santa.jpg";
 
 // About page copy; each optional field renders only when filled in
 interface AboutContent {
-  // one line about who I am, under the page title (to write with the biography)
+  // one line about who I am, under the page title
   intro?: string;
   photo?: { src: ImageMetadata; alt: string };
   // earlier avatar, layered under the photo for a planned reveal effect
   photoUnderlay?: { src: string; alt: string };
   location?: string;
+  // "Who I am" paragraphs, in my own words
+  bio?: readonly string[];
   howIWork?: readonly string[];
   // opens the Services section: an extended version of the homepage intro
   servicesIntro?: string;
+  // closing section before the footer contact area
+  workingTogether?: string;
 }
 
 export const about: AboutContent = {
+  intro: "Product design background, self-taught developer, pattern lover.",
   photo: {
     src: portrait,
     alt: "Áron Sánta smiling, in a plaid shirt",
@@ -24,6 +29,11 @@ export const about: AboutContent = {
     alt: "A beam of white light spreading into a rainbow spectrum on a black background",
   },
   location: "the Netherlands (Central European Time)",
+  bio: [
+    "I'm a self-taught developer with an early interest in linguistics and patterns. Before programming, my work centered on 3D modeling and CAD; I moved towards code during my Product Design Engineering studies at the Budapest University of Technology and Economics.",
+    "I started with Flash, HTML, JavaScript, and SVG, and my ideas later led me to Python and Lisp. Today, AI is a wonderful tool in my development work.",
+    "I've done many different kinds of work. I love geometry and woodworking, and I've programmed interactive puzzles and lighting for escape room mechanics.",
+  ],
   howIWork: [
     "Usability and accessibility first",
     "Mobile first, from the first sketch",
@@ -34,6 +44,8 @@ export const about: AboutContent = {
   ],
   servicesIntro:
     "I turn early-stage ideas into clear, usable web applications for product teams and independent creators: structuring content and user journeys, building mobile-first, accessible interfaces, and testing them before launch.",
+  workingTogether:
+    "Get in touch, and we'll find a way to work together that fits your project.",
 };
 
 interface DevelopmentStage {

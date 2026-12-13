@@ -50,6 +50,7 @@ import { about, tools } from "../data/about";
       <p>
         <b>aaannorst</b> is <b>Áron Sánta</b>, sorted.
       </p>
+      {about.bio && about.bio.map((paragraph) => <p>{paragraph}</p>)}
       {about.location && <p>Based in {about.location}.</p>}
     </div>
   </section>
@@ -114,4 +115,15 @@ import { about, tools } from "../data/about";
       <ServiceStages open />
     </div>
   </section>
+
+  {
+    about.workingTogether && (
+      <section class="about-together" aria-labelledby="together-title">
+        <div class="content-container">
+          <h2 id="together-title">How to work together</h2>
+          <p>{about.workingTogether}</p>
+        </div>
+      </section>
+    )
+  }
 </Layout>

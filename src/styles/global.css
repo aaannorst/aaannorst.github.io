@@ -482,6 +482,25 @@ main > section + section {
   border-radius: 50%;
 }
 
+/* Closing "How to work together": centered below 64rem, left-aligned from 64rem */
+.about-together .content-container {
+  text-align: center;
+}
+
+.about-together p {
+  margin-inline: auto;
+}
+
+@media (min-width: 64rem) {
+  .about-together .content-container {
+    text-align: start;
+  }
+
+  .about-together p {
+    margin-inline: 0;
+  }
+}
+
 .about-photo img {
   position: absolute;
   inset: 0;
