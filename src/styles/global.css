@@ -725,8 +725,13 @@ main > section + section {
   margin: 0;
 }
 
+/* Design story: project facts and sections under one heading. */
+.design-story > h2 {
+  margin: var(--space-4) 0 0;
+}
+
 /* Section headings sit closer to their own text than to the section above. */
-.project-section h2 {
+.project-section h3 {
   margin: var(--space-4) 0 var(--space-1);
 }
 

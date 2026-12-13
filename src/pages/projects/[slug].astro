@@ -19,6 +19,8 @@ const nextProject = projects[index + 1];
 
 // shown until the detail is written, so every project page has the same sections
 const pending = "To be added.";
+// a concept has an idea rather than a problem to report
+const firstSectionTitle = project.status === "concept" ? "Idea" : "Problem";
 ---
 
 <Layout title={project.title} description={project.description}>
@@ -34,43 +36,46 @@ const pending = "To be added.";
           <img src={project.image.src} alt={project.image.alt} />
         </figure>
       )}
-      <dl class="project-meta">
-        <div>
-          <dt>Year</dt>
-          <dd>{project.year ?? pending}</dd>
-        </div>
-        <div>
-          <dt>Role</dt>
-          <dd>{project.role ?? pending}</dd>
-        </div>
-        <div>
-          <dt>Status</dt>
-          <dd>
-            {project.status || project.version ? (
-              <ProjectBadges project={project} />
-            ) : (
-              pending
-            )}
-          </dd>
-        </div>
-      </dl>
-      <section class="project-section" aria-labelledby="problem-title">
-        <h2 id="problem-title">Problem</h2>
-        <p>{project.problem ?? pending}</p>
-      </section>
-      <section class="project-section" aria-labelledby="contribution-title">
-        <h2 id="contribution-title">What I did</h2>
-        {project.contribution && project.contribution.length > 0 ? (
-          <ul>
-            {project.contribution.map((item) => <li>{item}</li>)}
-          </ul>
-        ) : (
-          <p>{pending}</p>
-        )}
-      </section>
-      <section class="project-section" aria-labelledby="outcome-title">
-        <h2 id="outcome-title">Outcome</h2>
-        <p>{project.outcome ?? pending}</p>
+      <section class="design-story" aria-labelledby="design-story-title">
+        <h2 id="design-story-title">Design story</h2>
+        <dl class="project-meta">
+          <div>
+            <dt>Year</dt>
+            <dd>{project.year ?? pending}</dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd>{project.role ?? pending}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>
+              {project.status || project.version ? (
+                <ProjectBadges project={project} />
+              ) : (
+                pending
+              )}
+            </dd>
+          </div>
+        </dl>
+        <section class="project-section" aria-labelledby="problem-title">
+          <h3 id="problem-title">{firstSectionTitle}</h3>
+          <p>{project.problem ?? pending}</p>
+        </section>
+        <section class="project-section" aria-labelledby="contribution-title">
+          <h3 id="contribution-title">What I did</h3>
+          {project.contribution && project.contribution.length > 0 ? (
+            <ul>
+              {project.contribution.map((item) => <li>{item}</li>)}
+            </ul>
+          ) : (
+            <p>{pending}</p>
+          )}
+        </section>
+        <section class="project-section" aria-labelledby="outcome-title">
+          <h3 id="outcome-title">Outcome</h3>
+          <p>{project.outcome ?? pending}</p>
+        </section>
       </section>
       {(project.liveUrl || project.repoUrl) && (
         <p class="project-source">
