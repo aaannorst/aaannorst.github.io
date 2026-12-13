@@ -24,7 +24,7 @@ const { variant } = Astro.props;
             </summary>
             <div class="stage-disclosure-panel">
               <div>
-                <h3>Services in this stage</h3>
+                <h3>What I do</h3>
                 <ul
                   class="service-list stage-service-list"
                   aria-label={`${stage.title} services`}
@@ -35,7 +35,7 @@ const { variant } = Astro.props;
                 </ul>
               </div>
               <div>
-                <h3>Example deliverables</h3>
+                <h3>What you get</h3>
                 <ul class="stage-deliverables-list">
                   {stage.deliverables.map((deliverable) => (
                     <li>{deliverable}</li>
