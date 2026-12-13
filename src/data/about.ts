@@ -1,8 +1,13 @@
+import type { ImageMetadata } from "astro";
+import portrait from "../assets/aron-santa.jpg";
+
 // About page copy; each optional field renders only when filled in
 interface AboutContent {
   // placeholder: one line that differs from the homepage tagline
   intro?: string;
-  photo?: { src: string; alt: string };
+  photo?: { src: ImageMetadata; alt: string };
+  // earlier avatar, layered under the photo for a planned reveal effect
+  photoUnderlay?: { src: string; alt: string };
   location?: string;
   howIWork?: readonly string[];
 }
@@ -10,8 +15,11 @@ interface AboutContent {
 export const about: AboutContent = {
   intro:
     "I'm an open-minded developer whose main goal is highly usable, community-backed open-source software with a seamless user experience.",
-  // temporary: GitHub avatar until a dedicated photo exists
   photo: {
+    src: portrait,
+    alt: "Áron Sánta smiling, in a plaid shirt",
+  },
+  photoUnderlay: {
     src: "https://avatars.githubusercontent.com/u/2399955?v=4",
     alt: "A beam of white light spreading into a rainbow spectrum on a black background",
   },

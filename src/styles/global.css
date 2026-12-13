@@ -466,10 +466,21 @@ main > section + section {
   color: var(--color-surface);
 }
 
+/* Round portrait; the earlier avatar sits underneath for a planned overlay */
 .about-photo {
-  display: block;
+  position: relative;
+  width: 10rem;
+  height: 10rem;
   margin-bottom: var(--space-2);
+  overflow: hidden;
   border-radius: 50%;
+}
+
+.about-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 

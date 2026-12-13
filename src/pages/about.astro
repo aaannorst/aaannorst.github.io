@@ -1,4 +1,5 @@
 ---
+import { Picture } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import ServiceStages from "../components/ServiceStages.astro";
 import { about, tools } from "../data/about";
@@ -20,13 +21,30 @@ import { about, tools } from "../data/about";
       <h2 id="who-title">Who I am</h2>
       {
         about.photo && (
-          <img
-            class="about-photo"
-            src={about.photo.src}
-            alt={about.photo.alt}
-            width="160"
-            height="160"
-          />
+          <div class="about-photo">
+            {about.photoUnderlay && (
+              // hidden under the photo until the reveal effect exists, so no alt text yet
+              <img
+                class="about-photo-underlay"
+                src={about.photoUnderlay.src}
+                alt=""
+                width="160"
+                height="160"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            <Picture
+              src={about.photo.src}
+              alt={about.photo.alt}
+              formats={["avif", "webp"]}
+              widths={[160, 320, 480]}
+              sizes="160px"
+              width={160}
+              height={160}
+              fit="cover"
+            />
+          </div>
         )
       }
       <p>
