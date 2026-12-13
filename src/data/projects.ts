@@ -44,10 +44,21 @@ export const projects: Project[] = [
     title: "SzóTérKép",
     description:
       "An interactive Graph-of-Words* of the Hungarian language with custom (text) comparisons and metrics",
-    technologies: ["Node.js", "Python", "React"],
+    technologies: ["Stack to be decided"],
     tags: ["Data Science", "Graph Theory", "Linguistics"],
     repoUrl: "https://github.com/aaannorst/SzoTerKep",
+    year: 2026,
+    role: "Solo: design and development",
+    status: "in-discovery",
     featured: true,
+    problem:
+      "A graph of every Hungarian word, branching out from the letters of the Hungarian alphabet, with switchable dictionaries. Once the graph exists, a wide range of applications opens up.",
+    contribution: [
+      "Had the idea around 2016, before LLMs and GPT models appeared.",
+      "Sketched early versions in Python and Lisp.",
+      "Now redefining the requirements to choose the most suitable architecture and stack.",
+    ],
+    outcome: "Not yet: the project is in discovery.",
   },
   {
     slug: "portfolio",
