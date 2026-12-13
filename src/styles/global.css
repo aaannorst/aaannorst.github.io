@@ -725,6 +725,11 @@ main > section + section {
   margin: 0;
 }
 
+/* Section headings sit closer to their own text than to the section above. */
+.project-section h2 {
+  margin: var(--space-4) 0 var(--space-1);
+}
+
 .project-source {
   margin: var(--space-3) 0 0;
   display: flex;

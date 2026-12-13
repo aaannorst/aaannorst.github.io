@@ -54,11 +54,11 @@ const pending = "To be added.";
           </dd>
         </div>
       </dl>
-      <section aria-labelledby="problem-title">
+      <section class="project-section" aria-labelledby="problem-title">
         <h2 id="problem-title">Problem</h2>
         <p>{project.problem ?? pending}</p>
       </section>
-      <section aria-labelledby="contribution-title">
+      <section class="project-section" aria-labelledby="contribution-title">
         <h2 id="contribution-title">What I did</h2>
         {project.contribution && project.contribution.length > 0 ? (
           <ul>
@@ -68,7 +68,7 @@ const pending = "To be added.";
           <p>{pending}</p>
         )}
       </section>
-      <section aria-labelledby="outcome-title">
+      <section class="project-section" aria-labelledby="outcome-title">
         <h2 id="outcome-title">Outcome</h2>
         <p>{project.outcome ?? pending}</p>
       </section>
