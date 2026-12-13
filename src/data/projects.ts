@@ -82,14 +82,18 @@ export const projects: Project[] = [
       "Documented the design decisions.",
     ],
     outcome:
-      "Not yet: the project is in development. The target is a 100 score on PageSpeed Insights, on every deployment",
+      "Not yet: the project is in development. The target is a 100 score on PageSpeed Insights, on every deployment.",
   },
   {
-    slug: "job-search",
-    title: "Job Search on Google Maps",
-    description: "Interactive job search powered by the Google Maps API",
-    technologies: ["Python", "TypeScript", "React", "Google Maps API"],
-    tags: ["Job Search", "maps", "service"],
+    slug: "google-maps-feature-requests",
+    title: "Feature requests for Google Maps",
+    description:
+      "Proposed Google Maps features: an upcoming speed limit warning, and navigation that switches transport mode along the route",
+    technologies: ["Google Maps"],
+    tags: ["Feature Request", "Navigation", "Mobility", "UX"],
+    year: 2027,
+    role: "Solo: idea and concept",
+    status: "concept",
     featured: true,
   },
   {
