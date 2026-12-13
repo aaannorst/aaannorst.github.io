@@ -1106,12 +1106,13 @@ main > section + section {
 
 /* Footer: one contact area on every page. The email button (primary) comes
    first, the profile links after it; the copyright sits in its own bar.
-   Spacing: 5.5rem above (a section gap plus an h2 gap), 2.5rem before the
-   copyright (as main's padding), 2.5rem below it. */
+   White space above the content and before the copyright matches the
+   homepage hero text: 5rem, 8rem from 64rem. */
 .site-footer {
+  --footer-space: calc(var(--space-4) * 2);
   width: 100%;
   margin: 0;
-  padding-top: calc(var(--space-5) + var(--space-3));
+  padding-top: var(--footer-space);
   background: var(--color-footer-surface);
   color: var(--color-footer-text);
 }
@@ -1185,6 +1186,10 @@ main > section + section {
 
 /* 64rem+: email and profiles in one row, the heading vertically centered with it */
 @media (min-width: 64rem) {
+  .site-footer {
+    --footer-space: calc(var(--space-5) * 2);
+  }
+
   .site-footer-content {
     max-width: none;
     align-items: center;
@@ -1247,7 +1252,7 @@ main > section + section {
 }
 
 .site-footer-bar {
-  margin-top: var(--space-4);
+  margin-top: var(--footer-space);
 }
 
 .site-footer .copyright {
