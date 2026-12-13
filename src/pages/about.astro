@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import ServiceStages from "../components/ServiceStages.astro";
 import { about, tools } from "../data/about";
-import EmailLink from "../components/EmailLink.astro";
+import StartProject from "../components/StartProject.astro";
 ---
 
 <Layout
@@ -99,13 +99,5 @@ import EmailLink from "../components/EmailLink.astro";
     </div>
   </section>
 
-  <section aria-labelledby="about-contact-title">
-    <div class="content-container">
-      <h2 id="about-contact-title">Start a project</h2>
-      <p>Tell me where your project stands and what you need next.</p>
-      <p>
-        <EmailLink class="cta-button">Email me</EmailLink>
-      </p>
-    </div>
-  </section>
+  <StartProject />
 </Layout>
