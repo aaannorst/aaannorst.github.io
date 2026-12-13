@@ -64,10 +64,25 @@ export const projects: Project[] = [
     slug: "portfolio",
     title: "This Portfolio",
     description:
-      "Brief development docs of this webpage, guidelines, design decisions",
-    technologies: ["Astro"],
-    tags: ["Accessibility", "Portfolio", "QA"],
+      "Brief development docs of this webpage, with requirements, guidelines, and design decisions",
+    technologies: ["Astro", "TypeScript", "GitHub Actions"],
+    tags: ["Accessibility", "Performance", "Responsive Design", "QA"],
+    liveUrl: "https://aaannorst.github.io/",
+    repoUrl: "https://github.com/aaannorst/aaannorst.github.io",
+    year: 2026,
+    role: "Solo: design and development",
+    status: "in-development",
     featured: true,
+    problem: "I wanted a hub where I can store, share, and document my work.",
+    contribution: [
+      "Built it mobile first with Astro.",
+      "Added switchable light and dark themes.",
+      "Presented my services as a development-stage model.",
+      "Checked accessibility with Lighthouse (100 in accessibility, best practices, and SEO).",
+      "Documented the design decisions.",
+    ],
+    outcome:
+      "Not yet: the project is in development. The target is a 100 score on PageSpeed Insights, on every deployment",
   },
   {
     slug: "job-search",
