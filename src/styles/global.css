@@ -1227,6 +1227,7 @@ main > section + section {
 
 /* Primary contact: a light button on the always-dark footer, showing the address */
 .site-footer .footer-email {
+  vertical-align: middle;
   min-height: 3.25rem;
   padding-inline: var(--space-3);
   border-radius: 0.25rem;
@@ -1243,6 +1244,59 @@ main > section + section {
 
 .site-footer .footer-email:focus-visible {
   outline-offset: 3px;
+}
+
+/* Copy button beside the email button: same height, outlined, icon only */
+.footer-copy-wrap {
+  position: relative;
+  display: inline-block;
+  margin-inline-start: var(--space-1);
+  vertical-align: middle;
+}
+
+.footer-copy {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--color-footer-text);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--color-footer-link);
+  cursor: pointer;
+}
+
+.footer-copy[hidden] {
+  display: none;
+}
+
+.footer-copy:hover {
+  border-color: var(--color-footer-link);
+}
+
+.footer-copy:focus-visible {
+  outline-color: var(--color-footer-focus);
+  outline-offset: 3px;
+}
+
+/* Success shows as a check mark in the button; the status text is for
+   screen readers only, so nothing shifts or overlaps the links below */
+.footer-copied-icon,
+.footer-copy.is-copied .footer-copy-icon {
+  display: none;
+}
+
+.footer-copy.is-copied .footer-copied-icon {
+  display: block;
+}
+
+.footer-copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .footer-icon {
