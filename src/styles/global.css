@@ -27,6 +27,8 @@
   --brand-teal: light-dark(#007f83, #3cc5c9);
   --brand-blue: light-dark(#005bb5, #6aa9ff);
   --brand-violet: light-dark(#6326ad, #b48cff);
+  /* white light, all colors combined; gray in light mode so it stays visible */
+  --brand-white: light-dark(#595959, #f2f2f2);
   --page-gutter: 2rem;
   --page-side-gutter: 1rem;
   --page-width: 64rem;
@@ -1069,6 +1071,12 @@ main > section + section {
 
 .stage-step[data-stage="7"] {
   --stage-color: var(--brand-red);
+}
+
+/* Workflow & Tooling: the meta stage, in white light. Eight stages, a
+   Fibonacci number like the project grid's column counts (1, 2, 3, 5, 8). */
+.stage-step[data-stage="8"] {
+  --stage-color: var(--brand-white);
 }
 
 .stage-number {

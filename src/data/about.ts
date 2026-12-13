@@ -104,11 +104,7 @@ export const developmentStages: readonly DevelopmentStage[] = [
       "Data Visualization",
       "AI Integration",
     ],
-    deliverables: [
-      "Application source code",
-      "Reusable UI components",
-      "Prompt templates",
-    ],
+    deliverables: ["Application source code", "Reusable UI components"],
   },
   {
     number: 6,
@@ -135,6 +131,24 @@ export const developmentStages: readonly DevelopmentStage[] = [
     deliverables: [
       "Deployment configuration",
       "Maintenance and handover notes",
+    ],
+  },
+  {
+    number: 8,
+    title: "Workflow & Tooling",
+    summary:
+      "Set up the tools and workflows that keep the work fast and consistent.",
+    services: [
+      "AI Workflows",
+      "Developer Tooling",
+      "Process Automation",
+      "Team Onboarding",
+    ],
+    deliverables: [
+      "Ready-to-use project setup",
+      "AI agent instructions and prompt templates",
+      "Automation scripts",
+      "Workflow documentation",
     ],
   },
 ];
