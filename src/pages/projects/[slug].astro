@@ -2,7 +2,6 @@
 import Layout from "../../layouts/Layout.astro";
 import { publishedProjects as projects } from "../../data/projects";
 import ProjectBadges from "../../components/ProjectBadges.astro";
-import EmailLink from "../../components/EmailLink.astro";
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -113,13 +112,6 @@ const firstSectionTitle = project.status === "concept" ? "Idea" : "Problem";
         {project.technologies.map((technology) => <li>{technology}</li>)}
       </ul>
     </article>
-
-    <section class="project-contact" aria-labelledby="project-contact-title">
-      <h2 id="project-contact-title">Start a project</h2>
-      <p>
-        <EmailLink class="cta-button">Email me</EmailLink>
-      </p>
-    </section>
 
     {(previousProject || nextProject) && (
       <nav class="project-pagination" aria-label="More projects">

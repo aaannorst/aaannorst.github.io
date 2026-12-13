@@ -685,10 +685,6 @@ main > section + section {
   font-weight: 600;
 }
 
-.project-contact {
-  margin-top: var(--space-5);
-}
-
 /* Previous / next project; stacked on mobile, ends of one row from 40rem */
 .project-pagination {
   margin-top: var(--space-4);
@@ -971,13 +967,6 @@ main > section + section {
   text-align: center;
 }
 
-.services-actions {
-  margin: var(--space-3) 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-3);
-}
-
 .stage-deliverables-list {
   margin: 0;
   padding: 0;
@@ -1119,11 +1108,15 @@ main > section + section {
   font-size: 0.5rem;
 }
 
-/* Footer and contact links */
+/* Footer: one contact area on every page. The email button sits right under
+   its prompt (primary); labeled profile links form a separate secondary group;
+   the copyright sits in its own bar. */
+/* Room above the content and above the bar: 4rem on phones, growing to 6rem */
 .site-footer {
+  --footer-space: clamp(var(--space-5), 10vw, calc(var(--space-5) * 1.5));
   width: 100%;
   margin: 0;
-  padding-top: var(--space-5);
+  padding-top: var(--footer-space);
   background: var(--color-footer-surface);
   color: var(--color-footer-text);
 }
@@ -1142,17 +1135,41 @@ main > section + section {
   color: var(--color-footer-heading-active);
 }
 
-.site-footer nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-1) var(--space-2);
+/* heading, then its prompt, then the action: each step a little further apart */
+.site-footer .footer-lead {
+  margin-top: var(--space-3);
+}
+
+.site-footer .footer-email-row {
   margin-top: var(--space-4);
 }
 
-/* Email is the primary contact: first, on its own row on mobile, heavier */
-.site-footer .footer-email {
-  grid-column: 1 / -1;
-  font-weight: 800;
+.footer-profiles {
+  margin-top: var(--space-5);
+}
+
+.footer-profiles ul {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  list-style: none;
+}
+
+/* 48rem+ (with the header): prompt and email on the left two thirds, profiles
+   on the right third, bottoms aligned; the profiles column never wraps */
+@media (min-width: 48rem) {
+  .site-footer-content {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(max-content, 1fr);
+    align-items: end;
+    gap: var(--space-4);
+  }
+
+  .footer-profiles {
+    margin-top: 0;
+  }
 }
 
 .site-footer a {
@@ -1173,14 +1190,37 @@ main > section + section {
   outline-color: var(--color-footer-focus);
 }
 
+/* Primary contact: a light button on the always-dark footer, showing the address */
+.site-footer .footer-email {
+  min-height: 3.25rem;
+  padding-inline: var(--space-3);
+  border-radius: 0.25rem;
+  background: var(--color-footer-link);
+  color: var(--color-footer-surface);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.site-footer .footer-email:hover {
+  background: var(--color-footer-link-hover);
+  color: var(--color-footer-surface);
+}
+
+.site-footer .footer-email:focus-visible {
+  outline-offset: 3px;
+}
+
 .footer-icon {
   width: 1.125rem;
   height: 1.125rem;
   flex: none;
 }
 
+.site-footer-bar {
+  margin-top: var(--footer-space);
+}
+
 .site-footer .copyright {
-  margin-top: var(--space-5);
   padding-block: var(--space-2);
   font-size: 0.875rem;
   text-align: center;
@@ -1207,14 +1247,6 @@ main > section + section {
 
   .site-navigation a {
     padding: var(--space-1) 0;
-  }
-
-  .site-footer nav {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .site-footer .footer-email {
-    grid-column: auto;
   }
 }
 
