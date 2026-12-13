@@ -28,11 +28,12 @@ export const about: AboutContent = {
     src: "https://avatars.githubusercontent.com/u/2399955?v=4",
     alt: "A beam of white light spreading into a rainbow spectrum on a black background",
   },
-  location: "the Netherlands (Central European Time)",
+  location: "the Netherlands (Central European Time), working remotely",
   bio: [
-    "I'm a self-taught developer with an early interest in linguistics and patterns. Before programming, my work centered on 3D modeling and CAD; I moved towards code during my Product Design Engineering studies at the Budapest University of Technology and Economics.",
-    "I started with Flash, HTML, JavaScript, and SVG, and my ideas later led me to Python and Lisp. Today, AI is a wonderful tool in my development work.",
-    "I've done many different kinds of work. I love geometry and woodworking, and I've programmed interactive puzzles and lighting for escape room mechanics.",
+    "I'm a self-taught developer, and before that I did many different kinds of work. It started with an early interest in linguistics and patterns in general. From there I focused on graphic design, then on 3D modeling, texturing and animation, and later 3D modeling led me to CAD. I also love geometry and woodworking.",
+    "I moved towards code during my Product Design Engineering studies at the Budapest University of Technology and Economics. I started with Flash, HTML, JavaScript and SVG, and later my ideas led me to Python and Lisp. I started out as a software tester, but the work turned more into QA analysis and automation. Today, AI is a wonderful tool in my development work. Development can finally keep up with my ideas, and I love it!",
+    "I've started many online courses and specializations. In each one I picked up what was useful for my current projects and interests. I learned a lot, even though I didn't finish most of them.",
+    "For me, web development was the first space where everything I care about came together: making things clean, organized, easy to understand and joyful to explore.",
   ],
   howIWork: [
     "Usability and accessibility first",
