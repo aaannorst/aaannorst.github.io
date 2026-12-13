@@ -102,6 +102,12 @@ li {
   text-wrap: pretty;
 }
 
+/* Readable line length for running text: about 70 characters at most */
+main p,
+main :is(ul, ol):not([class]) {
+  max-width: 70ch;
+}
+
 body {
   min-height: 100vh;
   margin: 0;
@@ -970,7 +976,7 @@ main > section + section {
 }
 
 .projects-actions {
-  margin: var(--space-3) 0 0;
+  margin: var(--space-3) auto 0;
   text-align: center;
 }
 
