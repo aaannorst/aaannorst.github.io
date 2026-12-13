@@ -32,6 +32,13 @@ export interface Project {
   problem?: string;
   contribution?: string[];
   outcome?: string;
+  // later ideas, not built; the section shows only when filled in
+  ideas?: string[];
+  // published evidence for claims on the page; the section shows only when filled in
+  sources?: {
+    label: string;
+    url: string;
+  }[];
   image?: {
     src: string;
     alt: string;
@@ -98,9 +105,47 @@ export const projects: Project[] = [
   },
   {
     slug: "webscraping",
-    title: "Webscraping with Python for data visualization",
-    description: "Automated infographics generation, with trained AI agent",
-    technologies: ["Python", "D3.js", "React"],
-    tags: ["Web", "Data Visualization", "Analytics"],
+    title: "Webscraping with Python for live data visualization",
+    description:
+      "Automated live infographics with Python while waiting in a 100,000+ person online queue to book a UK driving test",
+    technologies: ["Python", "D3.js", "HTML5"],
+    tags: ["Web Scraping", "Data Visualization", "Automation"],
+    year: 2020,
+    role: "Solo: development",
+    status: "archived",
+    problem:
+      "One of my first uses of Python for an urgent, real-life problem. On 21 August 2020, the DVSA reopened UK driving test booking after the first COVID lockdown, and demand was so high that the site repeatedly crashed and timed out. It introduced an online queue that showed each user their place in line; queues of more than 240,000 people were reported, and learners waited for hours. When I joined, more than 100,000 people were ahead of me.",
+    contribution: [
+      "Read the number of people ahead of me with Python.",
+      "Plotted it live on a responsive HTML page with D3.js.",
+      "Calculated an estimated time until my turn, so I could watch it approach.",
+    ],
+    outcome:
+      "I could leave the laptop running and get on with my day without missing my turn. For the last five minutes I stayed at the screen, and everything worked as intended.",
+    ideas: [
+      "Countdown beeps at five, four, three, two, and one minutes before my turn.",
+    ],
+    sources: [
+      {
+        label:
+          "MoneySavingExpert: DVSA website crashes after online applications reopen (21 August 2020)",
+        url: "https://www.moneysavingexpert.com/news/2020/08/learner-drivers-struggle-to-book-tests-online-as-dvsa-website-hi/",
+      },
+      {
+        label:
+          "GoRoadie: Driver Training Industry Roundabout, queues over 240,000 people (24 August 2020)",
+        url: "https://goroadie.com/blog/driver-training-industry-roundabout-20-08-24",
+      },
+      {
+        label:
+          "Driver Trainer: Driving test booking service reopens, with a numbered queue (26 August 2020)",
+        url: "https://www.drivertrainer.org/driving-test-booking-service-reopens/",
+      },
+      {
+        label:
+          "The Manc: Learners wait for hours as the DVSA website crashes (26 August 2020)",
+        url: "https://themanc.com/trending/learner-drivers-frustration-as-dvsa-website-crashes-leaving-thousands-in-queue-to-book-test/",
+      },
+    ],
   },
 ] as const;
