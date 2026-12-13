@@ -166,10 +166,6 @@ summary:focus-visible {
 }
 
 /* Header and navigation */
-.site-header {
-  border-bottom: 1px solid var(--color-border);
-}
-
 /* Narrow screens: brand and theme toggle on the first row, navigation below. */
 .site-header-content {
   min-height: var(--header-min-height);
