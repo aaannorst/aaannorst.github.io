@@ -4,7 +4,6 @@ interface AboutContent {
   intro?: string;
   photo?: { src: string; alt: string };
   location?: string;
-  projectTypes?: readonly string[];
   howIWork?: readonly string[];
 }
 
@@ -17,8 +16,6 @@ export const about: AboutContent = {
     alt: "A beam of white light spreading into a rainbow spectrum on a black background",
   },
   location: "the Netherlands (Central European Time)",
-  // to be announced
-  projectTypes: undefined,
   howIWork: [
     "Usability and accessibility first",
     "Mobile first, from the first sketch",

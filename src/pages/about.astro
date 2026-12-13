@@ -34,18 +34,6 @@ import EmailLink from "../components/EmailLink.astro";
         <b>aaannorst</b> is <b>Áron Sánta</b>, sorted.
       </p>
       {about.location && <p>Based in {about.location}.</p>}
-      {
-        about.projectTypes && about.projectTypes.length > 0 && (
-          <>
-            <h3 id="project-types-title">Projects I take on</h3>
-            <ul aria-labelledby="project-types-title">
-              {about.projectTypes.map((type) => (
-                <li>{type}</li>
-              ))}
-            </ul>
-          </>
-        )
-      }
     </div>
   </section>
 
