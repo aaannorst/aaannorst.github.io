@@ -1,7 +1,6 @@
 ---
-import type { projects } from "../data/projects";
-
-type Project = (typeof projects)[number];
+import type { Project } from "../data/projects";
+import ProjectBadges from "./ProjectBadges.astro";
 
 interface Props {
   project: Project;
@@ -32,6 +31,7 @@ const titleId = `project-${project.slug}`;
       </a>
     </ProjectTitle>
     <p>{project.description}</p>
+    <ProjectBadges project={project} />
   </div>
   <span class="card-link project-navigation-link" aria-hidden="true">
     View project →

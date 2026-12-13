@@ -1,11 +1,14 @@
-// project lifecycle, earliest stage first; labels are what the detail page shows
+// project lifecycle, earliest first; "In …" statuses and live pair with development stages (colors in global.css)
 export const projectStatusLabels = {
-  idea: "Idea",
-  prototype: "Prototype",
-  "in-progress": "In progress",
-  live: "Live",
-  completed: "Completed",
-  archived: "Archived",
+  concept: "Concept", // an idea or plan, nothing built yet
+  "in-discovery": "In discovery", // stage 1: research, goals, strategy
+  "in-design": "In design", // stages 2–4: structure, brand, interface
+  "in-development": "In development", // stage 5: being built, not released
+  "in-testing": "In testing", // stage 6: usable, being tested before launch
+  live: "Live", // stage 7: launched and maintained
+  completed: "Completed", // finished and delivered, no ongoing work
+  paused: "Paused", // on hold, expected to resume
+  archived: "Archived", // no longer maintained
 } as const;
 
 export type ProjectStatus = keyof typeof projectStatusLabels;
@@ -21,6 +24,8 @@ export interface Project {
   year?: number;
   role?: string;
   status?: ProjectStatus;
+  // release number without the leading "v", for example "1.2"
+  version?: string;
   // shown on the homepage
   featured?: boolean;
   // concise evidence for the detail page; each renders only when filled in

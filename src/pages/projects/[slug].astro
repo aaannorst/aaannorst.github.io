@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { projects, projectStatusLabels } from "../../data/projects";
+import { projects } from "../../data/projects";
+import ProjectBadges from "../../components/ProjectBadges.astro";
 import EmailLink from "../../components/EmailLink.astro";
 
 export function getStaticPaths() {
@@ -45,7 +46,11 @@ const pending = "To be added.";
         <div>
           <dt>Status</dt>
           <dd>
-            {project.status ? projectStatusLabels[project.status] : pending}
+            {project.status || project.version ? (
+              <ProjectBadges project={project} />
+            ) : (
+              pending
+            )}
           </dd>
         </div>
       </dl>

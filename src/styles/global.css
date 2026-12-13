@@ -583,6 +583,74 @@ main > section + section {
   color: var(--color-muted);
 }
 
+/* Status and version badges in the shields.io style: a dark label, then a colored value. */
+.badge-list {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.badge {
+  --badge-color: var(--color-muted);
+  display: inline-flex;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.badge-label,
+.badge-value {
+  padding: 0 0.4rem;
+}
+
+.badge-label {
+  color: #ffffff;
+  background: light-dark(#4a4a4a, #3a3a3a);
+}
+
+.badge-value {
+  color: var(--color-on-accent);
+  background: var(--badge-color);
+  font-weight: 650;
+}
+
+/* Statuses paired with a development stage take its color (see .stage-step); the rest stay neutral. */
+.badge[data-status="in-discovery"] {
+  --badge-color: var(--brand-violet); /* 1 Discovery & Strategy */
+}
+
+/* Design spans stages 2–4; it takes the color of 4 Interface Design, the stage visitors see. */
+.badge[data-status="in-design"] {
+  --badge-color: var(--brand-green);
+}
+
+.badge[data-status="in-development"] {
+  --badge-color: var(--brand-yellow); /* 5 Development */
+}
+
+/* Light-mode orange is too dark for white text (3.9:1), so it takes black (5.1:1). */
+.badge[data-status="in-testing"] {
+  --badge-color: var(--brand-orange); /* 6 Testing & Quality */
+}
+
+.badge[data-status="in-testing"] .badge-value {
+  color: light-dark(#000000, var(--color-on-accent));
+}
+
+.badge[data-status="live"] {
+  --badge-color: var(--brand-red); /* 7 Launch & Operations */
+}
+
+.badge[data-status="completed"],
+.badge--version {
+  --badge-color: var(--color-accent);
+}
+
 .project-back-link {
   margin: 0 0 var(--space-3);
 }
@@ -651,6 +719,10 @@ main > section + section {
 .project-meta dd {
   margin: 0;
   color: var(--color-muted);
+}
+
+.project-meta .badge-list {
+  margin: 0;
 }
 
 .project-source {

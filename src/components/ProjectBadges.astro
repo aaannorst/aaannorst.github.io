@@ -1,0 +1,32 @@
+---
+import { projectStatusLabels } from "../data/projects";
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<!-- shields-style badges drawn in CSS: no external requests, and they follow the color scheme -->
+{
+  (project.status || project.version) && (
+    <ul class="badge-list" aria-label="Project status">
+      {project.status && (
+        <li class="badge" data-status={project.status}>
+          <span class="badge-label">status</span>{" "}
+          <span class="badge-value">
+            {projectStatusLabels[project.status]}
+          </span>
+        </li>
+      )}
+      {project.version && (
+        <li class="badge badge--version">
+          <span class="badge-label">version</span>{" "}
+          <span class="badge-value">v{project.version}</span>
+        </li>
+      )}
+    </ul>
+  )
+}
