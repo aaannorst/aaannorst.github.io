@@ -113,18 +113,16 @@ export const tools: readonly Tool[] = [
   { name: "Python", icon: "python", trademark: true },
   { name: "JavaScript", icon: "javascript" },
   { name: "TypeScript", icon: "typescript" },
+  { name: "HTML5", icon: "html5" },
   { name: "Astro", icon: "astro", iconOnDark: "astro-on-dark" },
   { name: "D3.js", icon: "d3js" },
-  { name: "Alpine.js", icon: "alpinejs" },
-  { name: "React", icon: "react" },
+  { name: "Lisp" },
   { name: "Git", icon: "git" },
+  { name: "GitHub Actions", icon: "githubactions" },
+  { name: "Linux", icon: "linux", iconOnDark: "linux-on-dark" },
   { name: "Playwright", icon: "playwright" },
-  { name: "Node.js", icon: "nodejs" },
-  // icons to add
-  { name: "TensorFlow" },
   { name: "Claude Code" },
   { name: "GitHub Copilot" },
-  // linux
-  // FreeCAD
-  // blender
+  { name: "FreeCAD" },
+  { name: "Blender", icon: "blender" },
 ];
