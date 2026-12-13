@@ -1104,15 +1104,14 @@ main > section + section {
   font-size: 0.5rem;
 }
 
-/* Footer: one contact area on every page. The email button sits right under
-   its prompt (primary); labeled profile links form a separate secondary group;
-   the copyright sits in its own bar. */
-/* Room above the content and above the bar: 4rem on phones, growing to 6rem */
+/* Footer: one contact area on every page. The email button (primary) comes
+   first, the profile links after it; the copyright sits in its own bar.
+   Spacing: 5.5rem above (a section gap plus an h2 gap), 2.5rem before the
+   copyright (as main's padding), 2.5rem below it. */
 .site-footer {
-  --footer-space: clamp(var(--space-5), 10vw, calc(var(--space-5) * 1.5));
   width: 100%;
   margin: 0;
-  padding-top: var(--footer-space);
+  padding-top: calc(var(--space-5) + var(--space-3));
   background: var(--color-footer-surface);
   color: var(--color-footer-text);
 }
@@ -1131,31 +1130,71 @@ main > section + section {
   color: var(--color-footer-heading-active);
 }
 
-.site-footer .footer-email-row {
-  margin-top: var(--space-4);
+/* Phone: one centered column (heading, email button, profiles) */
+.site-footer h2,
+.footer-email-row {
+  text-align: center;
+}
+
+/* heading to its content: the usual space under an h2 */
+.footer-contact {
+  margin-top: var(--space-3);
 }
 
 .footer-profiles {
-  margin-top: var(--space-5);
-}
-
-.footer-profiles ul {
-  margin: 0;
-  padding: 0;
+  margin-top: var(--space-2);
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0 var(--space-4);
-  list-style: none;
 }
 
-/* 48rem+ (with the header): prompt and email on the left two thirds, profiles
-   on the right third, bottoms aligned; the profiles column never wraps */
+/* 48rem+: heading and email button on one line, centered on each other;
+   profiles below the button; the right column is right-aligned */
 @media (min-width: 48rem) {
+  /* tablet: a narrower, centered block so both sides sit nearer the middle */
   .site-footer-content {
+    max-width: 40rem;
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(max-content, 1fr);
-    align-items: end;
-    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .site-footer h2 {
+    grid-area: 1 / 1;
+    text-align: start;
+  }
+
+  /* its children join the footer grid: email in row 1, profiles in row 2 */
+  .footer-contact {
+    display: contents;
+  }
+
+  .footer-email-row {
+    grid-area: 1 / 2;
+    text-align: end;
+  }
+
+  .footer-profiles {
+    grid-area: 2 / 2;
+    margin-top: 0;
+    justify-content: flex-end;
+  }
+}
+
+/* 64rem+: email and profiles in one row, the heading vertically centered with it */
+@media (min-width: 64rem) {
+  .site-footer-content {
+    max-width: none;
+    align-items: center;
+  }
+
+  .footer-contact {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
   }
 
   .footer-profiles {
@@ -1208,11 +1247,11 @@ main > section + section {
 }
 
 .site-footer-bar {
-  margin-top: var(--footer-space);
+  margin-top: var(--space-4);
 }
 
 .site-footer .copyright {
-  padding-block: var(--space-2);
+  padding-block: var(--space-2) var(--space-4);
   font-size: 0.875rem;
   text-align: center;
 }
