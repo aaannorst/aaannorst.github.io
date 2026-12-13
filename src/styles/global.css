@@ -821,15 +821,10 @@ main > section + section {
 
 /* Services, development stages, and tools */
 .service-list,
-.tool-list,
-.stage-list {
+.tool-list {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.stage-column-headings {
-  display: none;
 }
 
 .service-list {
@@ -844,7 +839,8 @@ main > section + section {
   border-radius: var(--space-1);
 }
 
-/* Home page: stages as horizontal stripes; each summary stays visible when collapsed */
+/* Stages as horizontal stripes; each summary stays visible when collapsed.
+   Closed by default on Home, open on About. */
 .stage-disclosures {
   margin: 0;
   padding: 0;
@@ -854,7 +850,7 @@ main > section + section {
 }
 
 /* Neutral frame with a colored leading edge; the tint deepens on hover and when open */
-.stage-disclosures details {
+.stage-frame {
   border: 1px solid var(--color-border);
   border-inline-start: 4px solid var(--stage-color);
   border-radius: var(--space-1);
@@ -862,7 +858,7 @@ main > section + section {
   background: color-mix(in srgb, var(--stage-color) 7%, var(--color-surface));
 }
 
-.stage-disclosures details[open] {
+.stage-frame[open] {
   background: color-mix(in srgb, var(--stage-color) 12%, var(--color-surface));
 }
 
@@ -885,17 +881,21 @@ main > section + section {
   background: var(--stage-color);
 }
 
-.stage-disclosures summary {
+.stage-row {
   min-height: var(--tap-target-min);
+  margin: 0;
   padding: var(--space-1);
   border-radius: calc(var(--space-1) - 1px);
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  cursor: pointer;
   font-size: 1.25rem;
   font-weight: 750;
   list-style: none;
+}
+
+.stage-disclosures summary {
+  cursor: pointer;
 }
 
 .stage-disclosures summary::-webkit-details-marker {
@@ -925,7 +925,7 @@ main > section + section {
   flex-direction: column;
 }
 
-.stage-disclosures summary .stage-summary {
+.stage-row .stage-summary {
   font-size: 1rem;
   font-weight: 400;
 }
@@ -945,7 +945,7 @@ main > section + section {
 }
 
 .stage-disclosure-panel {
-  padding: 0 var(--space-2) var(--space-2);
+  padding: var(--space-1) var(--space-2) var(--space-2);
   /* indented past the stage number, in line with the title */
   padding-inline-start: calc(var(--space-1) + 3rem + var(--space-1));
   display: grid;
@@ -964,10 +964,6 @@ main > section + section {
 .stage-summary {
   margin: 0;
   color: var(--color-muted);
-}
-
-.stage-heading .stage-summary {
-  margin-top: var(--space-1);
 }
 
 .projects-actions {
@@ -989,8 +985,7 @@ main > section + section {
 }
 
 /* Decorative check mark, hidden from screen readers (empty alternative text) */
-.stage-deliverables-list li::before,
-.stage-deliverables li::before {
+.stage-deliverables-list li::before {
   content: "✔ ";
   content: "✔ " / "";
 }
@@ -1021,48 +1016,9 @@ main > section + section {
   }
 }
 
-.development-stages {
-  --stage-border: 4px;
-}
-
-.stage-list {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.stage-list > li {
-  position: relative;
-  padding: var(--space-2);
-  border: var(--stage-border) solid var(--stage-color);
-  border-radius: var(--space-1);
-  background: var(--color-surface);
-  background: color-mix(in srgb, var(--stage-color) 7%, var(--color-surface));
-}
-
-.stage-arrow {
-  position: absolute;
-  left: calc(var(--space-2) + var(--stage-border) + 1.5rem);
-  bottom: -2.25rem;
-  color: var(--stage-color);
-  font-size: 2rem;
-  font-weight: 750;
-  line-height: 1;
-  transform: translateX(-50%);
-}
-
 .stage-service-list li {
   border-color: var(--stage-color);
   background: var(--color-surface);
-}
-
-.stage-title {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--color-text);
-  font-weight: 750;
-  line-height: 1.2;
 }
 
 .stage-step[data-stage="1"] {
@@ -1105,84 +1061,6 @@ main > section + section {
   color: var(--stage-number-color, var(--color-on-accent));
   font-size: 1.375rem;
   font-weight: 750;
-}
-
-.stage-services,
-.stage-deliverables {
-  margin-top: var(--space-2);
-}
-
-.stage-services h4,
-.stage-deliverables h4 {
-  margin: 0;
-}
-
-.stage-service-list {
-  margin-top: var(--space-1);
-}
-
-.stage-deliverables ul {
-  margin: var(--space-1) 0 0;
-  padding-inline-start: 0;
-  list-style: none;
-}
-
-/* 22.5rem+: services and deliverables side by side under the stage heading. */
-@media (min-width: 22.5rem) {
-  .stage-list > li {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: var(--space-2);
-  }
-
-  .stage-heading {
-    grid-column: 1 / -1;
-  }
-
-  .stage-services,
-  .stage-deliverables {
-    margin-top: 0;
-  }
-}
-
-/* 64rem+: three columns with shared column headings. */
-@media (min-width: 64rem) {
-  .stage-column-headings,
-  .stage-list > li {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    gap: var(--space-3);
-  }
-
-  .stage-column-headings {
-    margin-bottom: var(--space-2);
-    padding-inline: calc(var(--space-2) + var(--stage-border));
-    font-size: 1.125rem;
-    font-weight: 750;
-  }
-
-  .stage-heading {
-    grid-column: auto;
-  }
-
-  .stage-services,
-  .stage-deliverables,
-  .stage-service-list,
-  .stage-deliverables ul {
-    margin-top: 0;
-  }
-
-  .stage-services h4,
-  .stage-deliverables h4 {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
 }
 
 .tool-list {

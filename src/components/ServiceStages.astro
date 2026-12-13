@@ -2,74 +2,32 @@
 import { developmentStages } from "../data/about";
 
 interface Props {
-  // compact: collapsible stages with their summary always visible (Home); full: every stage expanded (About)
-  variant: "compact" | "full";
+  // collapsible stages with their summary always visible; open: every stage starts expanded (About)
+  open?: boolean;
 }
 
-const { variant } = Astro.props;
+const { open = false } = Astro.props;
 ---
 
-{
-  variant === "compact" ? (
-    <ol class="stage-disclosures">
-      {developmentStages.map((stage) => (
-        <li class="stage-step" data-stage={stage.number}>
-          <details>
-            <summary>
-              <span class="stage-number">{stage.number}</span>
-              <span class="stage-summary-text">
-                <span>{stage.title}</span>
-                <span class="stage-summary">{stage.summary}</span>
-              </span>
-            </summary>
-            <div class="stage-disclosure-panel">
-              <div>
-                <h3>What I do</h3>
-                <ul
-                  class="service-list stage-service-list"
-                  aria-label={`${stage.title} services`}
-                >
-                  {stage.services.map((service) => (
-                    <li>{service}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3>What you get</h3>
-                <ul class="stage-deliverables-list">
-                  {stage.deliverables.map((deliverable) => (
-                    <li>{deliverable}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </details>
-        </li>
-      ))}
-    </ol>
-  ) : (
-    <>
-      <div class="stage-column-headings" aria-hidden="true">
-        <span>Stages</span>
-        <span>What I do</span>
-        <span>What you get</span>
-      </div>
-      <ol class="stage-list">
-        {developmentStages.map((stage, index) => (
-          <li
-            id={`stage-${stage.number}`}
-            class="stage-step"
-            data-stage={stage.number}
-          >
-            <div class="stage-heading">
-              <h3 class="stage-title">
-                <span class="stage-number">{stage.number}</span>
-                <span>{stage.title}</span>
-              </h3>
-              <p class="stage-summary">{stage.summary}</p>
-            </div>
-            <div class="stage-services">
-              <h4>What I do</h4>
+<ol class="stage-disclosures">
+  {
+    developmentStages.map((stage) => (
+      <li
+        id={open ? `stage-${stage.number}` : undefined}
+        class="stage-step"
+        data-stage={stage.number}
+      >
+        <details class="stage-frame" open={open}>
+          <summary class="stage-row">
+            <span class="stage-number">{stage.number}</span>
+            <span class="stage-summary-text">
+              <span>{stage.title}</span>
+              <span class="stage-summary">{stage.summary}</span>
+            </span>
+          </summary>
+          <div class="stage-disclosure-panel">
+            <div>
+              <h3>What I do</h3>
               <ul
                 class="service-list stage-service-list"
                 aria-label={`${stage.title} services`}
@@ -80,23 +38,18 @@ const { variant } = Astro.props;
               </ul>
             </div>
             {stage.deliverables.length > 0 && (
-              <div class="stage-deliverables">
-                <h4>What you get</h4>
-                <ul>
+              <div>
+                <h3>What you get</h3>
+                <ul class="stage-deliverables-list">
                   {stage.deliverables.map((deliverable) => (
                     <li>{deliverable}</li>
                   ))}
                 </ul>
               </div>
             )}
-            {index < developmentStages.length - 1 && (
-              <span class="stage-arrow" aria-hidden="true">
-                ↓
-              </span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </>
-  )
-}
+          </div>
+        </details>
+      </li>
+    ))
+  }
+</ol>
