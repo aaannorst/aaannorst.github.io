@@ -1131,11 +1131,6 @@ main > section + section {
   color: var(--color-footer-heading-active);
 }
 
-/* heading, then its prompt, then the action: each step a little further apart */
-.site-footer .footer-lead {
-  margin-top: var(--space-3);
-}
-
 .site-footer .footer-email-row {
   margin-top: var(--space-4);
 }
