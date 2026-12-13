@@ -1,6 +1,6 @@
 # aaannorst.github.io
 
-Source of my portfolio site: a static [Astro](https://astro.build/) site presenting my projects and the services I offer for shaping and building digital products.
+Source code of the aaannorst portfolio site: a static [Astro](https://astro.build/) site presenting projects and services for shaping and building digital products.
 
 Requires Node.js 22.23.4 or newer (`.nvmrc` pins the version used for development) and pnpm.
 
@@ -18,4 +18,4 @@ The tool icons in `public/icons/tools/` come from [Devicon](https://github.com/d
 
 ## License
 
-The source code is released under the [MIT license](LICENSE). The site content (texts, project descriptions, photos, and other images) is not covered by it: © 2026 aaannorst, all rights reserved. The tool icons keep their own licenses, listed above.
+The source code is released under the [MIT license](LICENSE). The site content (texts, project descriptions, photos, and other images) is not covered by it: © 2026 Áron, Sánta, all rights reserved. The tool icons keep their own licenses, listed above.
