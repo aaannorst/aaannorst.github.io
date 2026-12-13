@@ -3,18 +3,18 @@ import portrait from "../assets/aron-santa.jpg";
 
 // About page copy; each optional field renders only when filled in
 interface AboutContent {
-  // placeholder: one line that differs from the homepage tagline
+  // one line about who I am, under the page title (to write with the biography)
   intro?: string;
   photo?: { src: ImageMetadata; alt: string };
   // earlier avatar, layered under the photo for a planned reveal effect
   photoUnderlay?: { src: string; alt: string };
   location?: string;
   howIWork?: readonly string[];
+  // opens the Services section: an extended version of the homepage intro
+  servicesIntro?: string;
 }
 
 export const about: AboutContent = {
-  intro:
-    "I'm an open-minded developer whose main goal is highly usable, community-backed open-source software with a seamless user experience.",
   photo: {
     src: portrait,
     alt: "Áron Sánta smiling, in a plaid shirt",
@@ -32,6 +32,8 @@ export const about: AboutContent = {
     "Tested before it ships",
     "Modern tooling, AI included when it helps",
   ],
+  servicesIntro:
+    "I turn early-stage ideas into clear, usable web applications for product teams and independent creators: structuring content and user journeys, building mobile-first, accessible interfaces, and testing them before launch.",
 };
 
 interface DevelopmentStage {

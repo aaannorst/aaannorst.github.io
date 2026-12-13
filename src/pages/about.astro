@@ -105,11 +105,10 @@ import { about, tools } from "../data/about";
   <section class="development-stages" aria-labelledby="what-title">
     <div class="content-container">
       <h2 id="what-title">Services</h2>
+      {about.servicesIntro && <p>{about.servicesIntro}</p>}
       <p>
-        Explore the services and stages involved in digital product development.
-        Projects can begin at different stages and revisit them as needed.
-        The items under “What you get” are examples and depend on the project
-        scope.
+        Projects can begin at different stages and revisit them as needed. The
+        items under “What you get” are examples and depend on the project scope.
       </p>
       <h3>Digital Product Development</h3>
       <ServiceStages open />
