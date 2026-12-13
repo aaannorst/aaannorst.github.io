@@ -22,7 +22,7 @@ export const about: AboutContent = {
     "Open source where possible",
     "Community feedback shapes the product",
     "Tested before it ships",
-    "Modern tooling, AI included, where it helps",
+    "Modern tooling, AI included when it helps",
   ],
 };
 
