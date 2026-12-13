@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { projects } from "../data/projects";
+import { publishedProjects } from "../data/projects";
 import ServiceStages from "../components/ServiceStages.astro";
 import { contact } from "../data/contact";
 import EmailLink from "../components/EmailLink.astro";
@@ -50,7 +50,7 @@ const person = {
       <h2 id="projects-title">Selected projects</h2>
       <div class="project-grid">
         {
-          projects
+          publishedProjects
             .filter((project) => project.featured)
             .map((project) => (
               <ProjectCard project={project} headingLevel={3} />

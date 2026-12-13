@@ -45,7 +45,19 @@ export interface Project {
   };
 }
 
-export const projects: Project[] = [
+// a planned project: its card shows the title and a Draft badge, with no link and no page yet
+export interface DraftProject {
+  slug: string;
+  title: string;
+  draft: true;
+}
+
+export type ProjectEntry = Project | DraftProject;
+
+export const isDraft = (project: ProjectEntry): project is DraftProject =>
+  "draft" in project;
+
+export const projects: ProjectEntry[] = [
   {
     slug: "szoterkep",
     title: "SzóTérKép",
@@ -148,4 +160,29 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "family-expense-tracker",
+    title: "Family expense tracking app",
+    draft: true,
+  },
+  {
+    slug: "si-units",
+    title: "Interactive display of SI units and their relations",
+    draft: true,
+  },
+  {
+    slug: "color-spaces",
+    title: "Color spaces research",
+    draft: true,
+  },
+  {
+    slug: "dev-workflow-skeleton",
+    title: "Dev setup and workflow skeleton (with Claude Code)",
+    draft: true,
+  },
 ] as const;
+
+// projects with a page of their own
+export const publishedProjects = projects.filter(
+  (project): project is Project => !isDraft(project),
+);

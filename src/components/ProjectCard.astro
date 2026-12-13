@@ -1,9 +1,10 @@
 ---
-import type { Project } from "../data/projects";
+import { isDraft } from "../data/projects";
+import type { ProjectEntry } from "../data/projects";
 import ProjectBadges from "./ProjectBadges.astro";
 
 interface Props {
-  project: Project;
+  project: ProjectEntry;
   headingLevel: 2 | 3;
 }
 
@@ -12,28 +13,47 @@ const ProjectTitle = headingLevel === 2 ? "h2" : "h3";
 const titleId = `project-${project.slug}`;
 ---
 
-<!-- stretched link: only the title is the link's name; its ::after covers the card -->
-<article class="project-card" aria-labelledby={titleId}>
-  {
-    project.image && (
-      <img
-        class="project-card-image"
-        src={project.image.src}
-        alt=""
-        loading="lazy"
-      />
-    )
-  }
-  <div class="project-card-copy">
-    <ProjectTitle id={titleId}>
-      <a class="project-card-link" href={`/projects/${project.slug}/`}>
-        {project.title}
-      </a>
-    </ProjectTitle>
-    <p>{project.description}</p>
-    <ProjectBadges project={project} />
-  </div>
-  <span class="card-link project-navigation-link" aria-hidden="true">
-    View project →
-  </span>
-</article>
+{
+  isDraft(project) ? (
+    <article class="project-card project-card--draft" aria-labelledby={titleId}>
+      <div class="project-card-copy">
+        <ProjectTitle id={titleId}>{project.title}</ProjectTitle>
+      </div>
+      <div class="project-card-footer">
+        <ul class="badge-list" aria-label="Project status">
+          <li class="badge">
+            <span class="badge-label">status</span>{" "}
+            <span class="badge-value">Draft</span>
+          </li>
+        </ul>
+      </div>
+    </article>
+  ) : (
+    <article class="project-card" aria-labelledby={titleId}>
+      {project.image && (
+        <img
+          class="project-card-image"
+          src={project.image.src}
+          alt=""
+          loading="lazy"
+        />
+      )}
+      <div class="project-card-copy">
+        <ProjectTitle id={titleId}>
+          {/* stretched link: only the title is the link's name; its ::after covers the card */}
+          <a class="project-card-link" href={`/projects/${project.slug}/`}>
+            {project.title}
+          </a>
+        </ProjectTitle>
+        <p>{project.description}</p>
+      </div>
+      {/* status on the left, the call to action on the right, on one baseline across a row of cards */}
+      <div class="project-card-footer">
+        <ProjectBadges project={project} />
+        <span class="card-link project-navigation-link" aria-hidden="true">
+          View project →
+        </span>
+      </div>
+    </article>
+  )
+}
