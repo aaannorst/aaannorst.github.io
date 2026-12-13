@@ -39,14 +39,14 @@ export const developmentStages: readonly DevelopmentStage[] = [
     number: 1,
     title: "Discovery & Strategy",
     summary: "Clarify goals, users, and scope into a prioritized plan.",
-    services: ["Product Development", "Planning"],
+    services: ["Product Strategy", "Roadmapping"],
     deliverables: ["Product brief", "Prioritized roadmap"],
   },
   {
     number: 2,
     title: "Structure & Experience",
     summary: "Map content and user journeys before anything is designed.",
-    services: ["User eXperience", "Information Architecture"],
+    services: ["User Experience", "Information Architecture", "Wireframing"],
     deliverables: ["Site map", "User flows", "Wireframes"],
   },
   {
@@ -60,7 +60,12 @@ export const developmentStages: readonly DevelopmentStage[] = [
     number: 4,
     title: "Interface Design",
     summary: "Design responsive screens and reusable components, mobile first.",
-    services: ["Design", "Mobile First", "UI"],
+    services: [
+      "UI Design",
+      "Responsive Design",
+      "Prototyping",
+      "Design Systems",
+    ],
     deliverables: [
       "Responsive interface designs",
       "UI component specifications",
@@ -70,7 +75,12 @@ export const developmentStages: readonly DevelopmentStage[] = [
     number: 5,
     title: "Development",
     summary: "Build a fast, accessible web app from the agreed designs.",
-    services: ["Web", "Front-End", "Prompt Engineering"],
+    services: [
+      "Front-End Development",
+      "Accessibility",
+      "Data Visualization",
+      "AI Integration",
+    ],
     deliverables: [
       "Application source code",
       "Reusable UI components",
@@ -82,7 +92,12 @@ export const developmentStages: readonly DevelopmentStage[] = [
     title: "Testing & Quality",
     summary:
       "Check functionality and accessibility with automated and manual tests.",
-    services: ["Automated Testing", "Quality Assurance"],
+    services: [
+      "Automated Testing",
+      "Quality Assurance",
+      "Usability Testing",
+      "Accessibility Audit",
+    ],
     deliverables: [
       "Automated test suite",
       "Accessibility review",
@@ -93,7 +108,7 @@ export const developmentStages: readonly DevelopmentStage[] = [
     number: 7,
     title: "Launch & Operations",
     summary: "Deploy the product and hand it over ready to maintain.",
-    services: ["Deployment", "Maintenance"],
+    services: ["Deployment", "CI/CD", "Maintenance", "Documentation"],
     deliverables: [
       "Deployment configuration",
       "Maintenance and handover notes",
