@@ -51,8 +51,8 @@ const { variant } = Astro.props;
     <>
       <div class="stage-column-headings" aria-hidden="true">
         <span>Stages</span>
-        <span>Services</span>
-        <span>Deliverables (examples)</span>
+        <span>What I do</span>
+        <span>What you get</span>
       </div>
       <ol class="stage-list">
         {developmentStages.map((stage, index) => (
@@ -69,7 +69,7 @@ const { variant } = Astro.props;
               <p class="stage-summary">{stage.summary}</p>
             </div>
             <div class="stage-services">
-              <h4>Services</h4>
+              <h4>What I do</h4>
               <ul
                 class="service-list stage-service-list"
                 aria-label={`${stage.title} services`}
@@ -81,7 +81,7 @@ const { variant } = Astro.props;
             </div>
             {stage.deliverables.length > 0 && (
               <div class="stage-deliverables">
-                <h4>Example deliverables</h4>
+                <h4>What you get</h4>
                 <ul>
                   {stage.deliverables.map((deliverable) => (
                     <li>{deliverable}</li>
