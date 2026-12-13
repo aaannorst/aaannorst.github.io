@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { projects } from "../../data/projects";
+import { projects, projectStatusLabels } from "../../data/projects";
 import EmailLink from "../../components/EmailLink.astro";
 
 export function getStaticPaths() {
@@ -38,18 +38,16 @@ const pending = "To be added.";
           <dt>Year</dt>
           <dd>{project.year ?? pending}</dd>
         </div>
-        {project.role && (
-          <div>
-            <dt>Role</dt>
-            <dd>{project.role}</dd>
-          </div>
-        )}
-        {project.status && (
-          <div>
-            <dt>Status</dt>
-            <dd>{project.status}</dd>
-          </div>
-        )}
+        <div>
+          <dt>Role</dt>
+          <dd>{project.role ?? pending}</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>
+            {project.status ? projectStatusLabels[project.status] : pending}
+          </dd>
+        </div>
       </dl>
       <section aria-labelledby="problem-title">
         <h2 id="problem-title">Problem</h2>

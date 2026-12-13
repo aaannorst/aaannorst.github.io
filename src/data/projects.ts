@@ -1,3 +1,15 @@
+// project lifecycle, earliest stage first; labels are what the detail page shows
+export const projectStatusLabels = {
+  idea: "Idea",
+  prototype: "Prototype",
+  "in-progress": "In progress",
+  live: "Live",
+  completed: "Completed",
+  archived: "Archived",
+} as const;
+
+export type ProjectStatus = keyof typeof projectStatusLabels;
+
 export interface Project {
   slug: string;
   title: string;
@@ -8,7 +20,7 @@ export interface Project {
   liveUrl?: string;
   year?: number;
   role?: string;
-  status?: string;
+  status?: ProjectStatus;
   // shown on the homepage
   featured?: boolean;
   // concise evidence for the detail page; each renders only when filled in
