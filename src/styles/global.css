@@ -1167,7 +1167,8 @@ main > section + section {
   color: var(--color-footer-heading-active);
 }
 
-/* Phone: one centered column (heading, email button, profiles) */
+/* Columns follow the project cards: 1, 2 from 40rem, 3 from 64rem.
+   Phone: one centered column. */
 .site-footer h2,
 .footer-email-row {
   text-align: center;
@@ -1186,16 +1187,14 @@ main > section + section {
   gap: 0 var(--space-4);
 }
 
-/* 48rem+: heading and email button on one line, centered on each other;
-   profiles below the button; the right column is right-aligned */
-@media (min-width: 48rem) {
-  /* tablet: a narrower, centered block so both sides sit nearer the middle */
+/* 40rem+: two columns, heading left; email, then profiles below it,
+   left-aligned in the right column, so each column starts at a card edge */
+@media (min-width: 40rem) {
   .site-footer-content {
-    max-width: 40rem;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    gap: var(--space-2) var(--space-4);
+    gap: var(--space-2);
   }
 
   .site-footer h2 {
@@ -1203,43 +1202,41 @@ main > section + section {
     text-align: start;
   }
 
-  /* its children join the footer grid: email in row 1, profiles in row 2 */
+  /* its children join the footer grid */
   .footer-contact {
     display: contents;
   }
 
   .footer-email-row {
     grid-area: 1 / 2;
-    text-align: end;
+    text-align: start;
   }
 
   .footer-profiles {
     grid-area: 2 / 2;
     margin-top: 0;
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 }
 
-/* 64rem+: email and profiles in one row, the heading vertically centered with it */
+/* 64rem+: three columns in one row: heading, email, profiles; email and
+   profiles right-aligned in their columns */
 @media (min-width: 64rem) {
   .site-footer {
     --footer-space: calc(var(--space-5) * 2);
   }
 
   .site-footer-content {
-    max-width: none;
-    align-items: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .footer-contact {
-    margin-top: 0;
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
+  .footer-email-row {
+    text-align: end;
   }
 
   .footer-profiles {
-    margin-top: 0;
+    grid-area: 1 / 3;
+    justify-content: flex-end;
   }
 }
 
@@ -1265,7 +1262,8 @@ main > section + section {
 .site-footer .footer-email {
   vertical-align: middle;
   min-height: 3.25rem;
-  padding-inline: var(--space-3);
+  /* narrow enough for the copy button to fit beside it in a 40rem column */
+  padding-inline: var(--space-2);
   border-radius: 0.25rem;
   background: var(--color-footer-link);
   color: var(--color-footer-surface);
