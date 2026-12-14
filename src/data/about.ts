@@ -52,7 +52,7 @@ export const about: AboutContent = {
     { text: "Open source where possible", stage: 5 },
     { text: "Every test passed before shipping", stage: 6 },
     { text: "Documented and ready to hand over", stage: 7 },
-    { text: "Modern tooling, AI included as necessary", stage: 8 },
+    { text: "Simple modern tooling, AI ready", stage: 8 },
   ],
   servicesIntro:
     "I turn early-stage ideas into clear, usable web applications for product teams and independent creators: structuring content and user journeys, building mobile-first, accessible interfaces, and testing them before launch.",
