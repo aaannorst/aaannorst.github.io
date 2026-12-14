@@ -1,0 +1,23 @@
+---
+// featured project cards with a link to all projects (Home and About)
+import ProjectCard from "./ProjectCard.astro";
+import { publishedProjects } from "../data/projects";
+---
+
+<section aria-labelledby="projects-title">
+  <div class="content-container">
+    <h2 id="projects-title">Selected projects</h2>
+    <div class="project-grid">
+      {
+        publishedProjects
+          .filter((project) => project.featured)
+          .map((project) => <ProjectCard project={project} headingLevel={3} />)
+      }
+    </div>
+    <p class="projects-actions">
+      <a class="project-navigation-link" href="/projects/"
+        >All projects<span aria-hidden="true"> →</span></a
+      >
+    </p>
+  </div>
+</section>

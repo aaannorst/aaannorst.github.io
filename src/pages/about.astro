@@ -2,6 +2,7 @@
 import { Picture } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import ServiceStages from "../components/ServiceStages.astro";
+import SelectedProjects from "../components/SelectedProjects.astro";
 import { about, tools } from "../data/about";
 ---
 
@@ -148,6 +149,8 @@ import { about, tools } from "../data/about";
       </ul>
     </div>
   </section>
+
+  <SelectedProjects />
 
   {
     about.workingTogether && (

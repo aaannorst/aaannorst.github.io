@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import { publishedProjects } from "../data/projects";
+import SelectedProjects from "../components/SelectedProjects.astro";
 import ServiceStages from "../components/ServiceStages.astro";
 import { contact } from "../data/contact";
 import EmailLink from "../components/EmailLink.astro";
@@ -45,25 +44,7 @@ const person = {
     </div>
   </section>
 
-  <section aria-labelledby="projects-title">
-    <div class="content-container">
-      <h2 id="projects-title">Selected projects</h2>
-      <div class="project-grid">
-        {
-          publishedProjects
-            .filter((project) => project.featured)
-            .map((project) => (
-              <ProjectCard project={project} headingLevel={3} />
-            ))
-        }
-      </div>
-      <p class="projects-actions">
-        <a class="project-navigation-link" href="/projects/"
-          >All projects<span aria-hidden="true"> →</span></a
-        >
-      </p>
-    </div>
-  </section>
+  <SelectedProjects />
 
   <section aria-labelledby="services-title">
     <div class="content-container">
