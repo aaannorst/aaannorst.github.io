@@ -1087,6 +1087,79 @@ main > .about-who-section + .development-stages {
   transform: rotate(-135deg);
 }
 
+/* "Open/close all" caret above the stages, at the end of the line before
+   them; its center lines up with the stage arrows */
+.stages-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+/* the heading (About) or sentence (Home) before the stages, with the caret
+   at the end of its line */
+.stages-heading > :is(h3, p) {
+  margin: 0;
+}
+
+.stages-toggle {
+  width: var(--tap-target-min);
+  height: var(--tap-target-min);
+  flex: none;
+  margin-inline-start: auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.stages-toggle[hidden] {
+  display: none;
+}
+
+/* the stage arrow, doubled: two stacked chevrons read as "all" */
+.stages-toggle::before,
+.stages-toggle::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(var(--chevron-shift)) rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.stages-toggle::before {
+  --chevron-shift: -0.25rem;
+}
+
+.stages-toggle::after {
+  --chevron-shift: 0.15rem;
+}
+
+.stages-toggle[aria-expanded="true"]::before,
+.stages-toggle[aria-expanded="true"]::after {
+  transform: translateY(calc(var(--chevron-shift) * -1 - 0.1rem))
+    rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stages-toggle::before,
+  .stages-toggle::after {
+    transition: none;
+  }
+}
+
+.stages-toggle:hover {
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
 /* Title above the one-line summary; side by side on wide screens */
 .stage-summary-text {
   min-width: 0;

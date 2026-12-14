@@ -9,6 +9,18 @@ interface Props {
 const { open = false } = Astro.props;
 ---
 
+<div class="stages">
+<div class="stages-heading">
+  <slot />
+  {/* shown by the script; opens or closes every stage */}
+  <button
+    type="button"
+    class="stages-toggle"
+    aria-label="Open all stages"
+    title="Open all stages"
+    aria-expanded="false"
+    hidden></button>
+</div>
 <ol class="stage-disclosures">
   {
     developmentStages.map((stage) => (
@@ -53,3 +65,31 @@ const { open = false } = Astro.props;
     ))
   }
 </ol>
+</div>
+
+<script>
+  // One caret opens or closes every stage; it follows single-stage toggles too.
+  document.querySelectorAll<HTMLElement>(".stages").forEach((stages) => {
+    const toggle = stages.querySelector<HTMLButtonElement>(".stages-toggle");
+    const items = [...stages.querySelectorAll("details")];
+    if (!toggle || items.length === 0) return;
+
+    const update = () => {
+      const allOpen = items.every((item) => item.open);
+      const label = allOpen ? "Close all stages" : "Open all stages";
+      toggle.setAttribute("aria-expanded", String(allOpen));
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+    };
+
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      items.forEach((item) => (item.open = open));
+      update();
+    });
+    // "toggle" does not bubble, so listen in the capture phase
+    stages.addEventListener("toggle", update, true);
+    update();
+    toggle.hidden = false;
+  });
+</script>
