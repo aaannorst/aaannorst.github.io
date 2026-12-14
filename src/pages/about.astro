@@ -18,67 +18,73 @@ import { about, tools } from "../data/about";
 
   <section aria-labelledby="who-title">
     <div class="content-container">
-      <h2 id="who-title">Who I am</h2>
-      <p>
-        <b>aaannorst</b> is <b>Áron Sánta</b>, sorted.
-      </p>
-      {
-        about.photo && (
-          <div class="about-photo">
-            {about.photoUnderlay && (
-              // hidden under the photo until the reveal effect exists, so no alt text yet
-              <img
-                class="about-photo-underlay"
-                src={about.photoUnderlay.src}
-                alt=""
-                width="160"
-                height="160"
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-            <Picture
-              src={about.photo.src}
-              alt={about.photo.alt}
-              formats={["avif", "webp"]}
-              widths={[160, 320, 480]}
-              sizes="160px"
-              width={160}
-              height={160}
-              fit="cover"
-            />
-          </div>
-        )
-      }
-      {
-        about.bio &&
-          about.bio.map((paragraph) => {
-            // "\n" becomes a line break
-            const lines = (text: string) =>
-              text
-                .split("\n")
-                .map((line, index) => (index > 0 ? [<br />, line] : line));
-            const highlight = about.bioHighlight;
-            if (!highlight || !paragraph.includes(highlight)) {
-              return <p>{lines(paragraph)}</p>;
-            }
-            const [before, after] = paragraph.split(highlight);
-            return (
-              <p>
-                {lines(before)}
-                <span class="bio-highlight">{highlight}</span>
-                {lines(after)}
-              </p>
-            );
-          })
-      }
-      {
-        about.location && (
+      <div class="about-who">
+        <h2 id="who-title">Who I am</h2>
+        <div class="about-identity">
+          {
+            about.photo && (
+              <div class="about-photo">
+                {about.photoUnderlay && (
+                  // hidden under the photo until the reveal effect exists, so no alt text yet
+                  <img
+                    class="about-photo-underlay"
+                    src={about.photoUnderlay.src}
+                    alt=""
+                    width="160"
+                    height="160"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <Picture
+                  src={about.photo.src}
+                  alt={about.photo.alt}
+                  formats={["avif", "webp"]}
+                  widths={[192, 288, 384, 576]}
+                  sizes="(min-width: 64rem) 18rem, 12rem"
+                  width={288}
+                  height={288}
+                  fit="cover"
+                />
+              </div>
+            )
+          }
           <p>
-            <span aria-hidden="true">🕐</span> Based in {about.location}.
+            <b>aaannorst</b> is <b>Áron Sánta</b>, sorted.
           </p>
-        )
-      }
+        </div>
+        <div class="about-bio">
+          {
+            about.bio &&
+              about.bio.map((paragraph) => {
+                // "\n" becomes a line break
+                const lines = (text: string) =>
+                  text
+                    .split("\n")
+                    .map((line, index) => (index > 0 ? [<br />, line] : line));
+                const highlight = about.bioHighlight;
+                if (!highlight || !paragraph.includes(highlight)) {
+                  return <p>{lines(paragraph)}</p>;
+                }
+                const [before, after] = paragraph.split(highlight);
+                return (
+                  <p>
+                    {lines(before)}
+                    <span class="bio-highlight">{highlight}</span>
+                    {lines(after)}
+                  </p>
+                );
+              })
+          }
+          {
+            about.location && (
+              <p>
+                <span aria-hidden="true">🕐</span> Based in {about.location}.
+              </p>
+            )
+          }
+        </div>
+      </div>
     </div>
   </section>
 
@@ -100,9 +106,9 @@ import { about, tools } from "../data/about";
       <h2 id="how-title">How I work</h2>
       {
         about.howIWork && about.howIWork.length > 0 && (
-          <ul>
+          <ul class="principle-list">
             {about.howIWork.map((principle) => (
-              <li>{principle}</li>
+              <li data-stage={principle.stage}>{principle.text}</li>
             ))}
           </ul>
         )

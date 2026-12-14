@@ -14,7 +14,8 @@ interface AboutContent {
   bio?: readonly string[];
   // phrase in a bio paragraph shown in the rainbow colors of the homepage title
   bioHighlight?: string;
-  howIWork?: readonly string[];
+  // each principle is underlined in the color of the stage it belongs to
+  howIWork?: readonly { text: string; stage: number }[];
   // opens the Services section: an extended version of the homepage intro
   servicesIntro?: string;
   // closing section before the footer contact area
@@ -42,13 +43,16 @@ export const about: AboutContent = {
     "Today, AI gives wings to software development — so let's be careful what we wish for :)\nBut seriously, development can finally keep up with our ideas, and I love it!",
   ],
   location: "the Netherlands (Central European Time), working remotely",
+  // in stage order, one per stage
   howIWork: [
-    "Usability and accessibility first",
-    "Mobile first, from the first sketch",
-    "Open source where possible",
-    "Community feedback shapes the product",
-    "Tested before it ships",
-    "Modern tooling, AI included when it helps",
+    { text: "Community feedback shapes the product", stage: 1 },
+    { text: "Usability and accessibility first", stage: 2 },
+    { text: "Data visualized with an artist's eye", stage: 3 },
+    { text: "Mobile first, from the first sketch", stage: 4 },
+    { text: "Open source where possible", stage: 5 },
+    { text: "Tested before it ships", stage: 6 },
+    { text: "Documented and ready to hand over", stage: 7 },
+    { text: "Modern tooling, AI included when it helps", stage: 8 },
   ],
   servicesIntro:
     "I turn early-stage ideas into clear, usable web applications for product teams and independent creators: structuring content and user journeys, building mobile-first, accessible interfaces, and testing them before launch.",

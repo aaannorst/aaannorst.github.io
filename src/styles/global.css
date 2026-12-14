@@ -481,30 +481,119 @@ main > section + section {
 /* Round portrait; the earlier avatar sits underneath for a planned overlay */
 .about-photo {
   position: relative;
-  width: 10rem;
-  height: 10rem;
+  width: 12rem;
+  aspect-ratio: 1;
   margin-bottom: var(--space-2);
   overflow: hidden;
   border-radius: 50%;
 }
 
-/* Closing "How to work together": centered below 64rem, left-aligned from 64rem */
+/* Who I am: columns follow the project cards. Phone: heading, photo with
+   the name line centered under it, bio. 40rem+: name beside the photo.
+   64rem+: photo and name in the first column; heading and bio span the
+   other two, so the heading lines up with the paragraphs. */
+.about-identity .about-photo {
+  margin-bottom: 0;
+}
+
+.about-identity {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  margin-bottom: var(--space-3);
+  text-align: center;
+}
+
+@media (min-width: 40rem) {
+  .about-identity {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: var(--space-3);
+    text-align: start;
+  }
+}
+
+@media (min-width: 64rem) {
+  .about-who {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-2);
+  }
+
+  .about-who > h2 {
+    grid-column: 2 / span 2;
+    grid-row: 1;
+  }
+
+  /* as wide as the photo, so the name line centers under it */
+  .about-identity {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: min(100%, 18rem);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: center;
+    gap: var(--space-2);
+    margin-bottom: 0;
+    text-align: center;
+  }
+
+  .about-identity .about-photo {
+    width: 100%;
+  }
+
+  .about-bio {
+    grid-column: 2 / span 2;
+    grid-row: 2;
+  }
+}
+
+/* How I work: principles as cards, 1, 2 from 40rem, 3 from 64rem */
+.principle-list {
+  /* room before "Tools used" */
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3) var(--space-2);
+  list-style: none;
+}
+
+/* Plain text in the color of its stage (data-stage), underlined only as
+   long as the text */
+.principle-list li {
+  color: var(--stage-color, var(--color-text));
+  font-size: 1.25rem;
+  /* bold at 1.25rem counts as large text, so every stage color passes
+     contrast in light mode too (orange is 4.1:1) */
+  font-weight: 700;
+  line-height: 1.6;
+  text-decoration: underline 4px var(--stage-color, var(--color-border));
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: none;
+}
+
+@media (min-width: 40rem) {
+  .principle-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .principle-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Closing "How to work together": centered at every width */
 .about-together .content-container {
   text-align: center;
 }
 
 .about-together p {
   margin-inline: auto;
-}
-
-@media (min-width: 64rem) {
-  .about-together .content-container {
-    text-align: start;
-  }
-
-  .about-together p {
-    margin-inline: 0;
-  }
 }
 
 .about-photo img {
@@ -682,7 +771,7 @@ main > section + section {
   font-weight: 650;
 }
 
-/* Statuses paired with a development stage take its color (see .stage-step); the rest stay neutral. */
+/* Statuses paired with a development stage take its color (see [data-stage]); the rest stay neutral. */
 .badge[data-status="in-discovery"] {
   --badge-color: var(--brand-violet); /* 1 Discovery & Strategy */
 }
@@ -1048,38 +1137,38 @@ main > section + section {
   background: var(--color-surface);
 }
 
-.stage-step[data-stage="1"] {
+[data-stage="1"] {
   --stage-color: var(--brand-violet);
 }
 
-.stage-step[data-stage="2"] {
+[data-stage="2"] {
   --stage-color: var(--brand-blue);
 }
 
-.stage-step[data-stage="3"] {
+[data-stage="3"] {
   --stage-color: var(--brand-teal);
 }
 
-.stage-step[data-stage="4"] {
+[data-stage="4"] {
   --stage-color: var(--brand-green);
 }
 
-.stage-step[data-stage="5"] {
+[data-stage="5"] {
   --stage-color: var(--brand-yellow);
 }
 
-.stage-step[data-stage="6"] {
+[data-stage="6"] {
   --stage-color: var(--brand-orange);
   /* --stage-number-color: #000000; */
 }
 
-.stage-step[data-stage="7"] {
+[data-stage="7"] {
   --stage-color: var(--brand-red);
 }
 
 /* Workflow & Tooling: the meta stage, in white light. Eight stages, a
    Fibonacci number like the project grid's column counts (1, 2, 3, 5, 8). */
-.stage-step[data-stage="8"] {
+[data-stage="8"] {
   --stage-color: var(--brand-white);
 }
 
