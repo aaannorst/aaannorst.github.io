@@ -105,7 +105,7 @@ import { about, tools } from "../data/about";
 
   <section aria-labelledby="how-title">
     <div class="content-container">
-      <h2 id="how-title">How I work</h2>
+      <h2 id="how-title" class="principles-title">How I work</h2>
       {
         about.howIWork && about.howIWork.length > 0 && (
           <ul class="principle-list">
@@ -117,7 +117,7 @@ import { about, tools } from "../data/about";
       }
     </div>
     <div class="content-container">
-      <h3 id="tools-title">Tools used</h3>
+      <h3 id="tools-title" class="principles-title">Tools used</h3>
       <ul class="tool-list">
         {
           tools.map((tool) => (
