@@ -391,6 +391,17 @@ main > .about-who-section + .development-stages {
   animation: rainbow 8s linear infinite;
 }
 
+/* body-size rainbow text needs more weight to stay readable, mostly on
+   the light theme's darker colors */
+.bio-highlight {
+  font-weight: 600;
+}
+
+/* keeps a hyphenated word together on one line */
+.nowrap {
+  white-space: nowrap;
+}
+
 @keyframes rainbow {
   to {
     background-position: 100% 50%;
@@ -1545,13 +1556,17 @@ main > .about-who-section + .development-stages {
   background-position: 0 50%;
   background-size: 200% 100%;
   color: var(--color-on-accent);
+  /* depth like the project cards: a soft shadow, deeper on hover */
+  box-shadow: 0 0.0625rem 0.25rem var(--color-shadow);
+  transition: box-shadow 160ms ease;
   animation: rainbow 8s linear infinite;
 }
 
-/* hover speeds the colors up */
+/* hover speeds the colors up and lifts the button like a card */
 .home-hero-content a:hover,
 .cta-button:hover,
 .site-footer .footer-email:hover {
+  box-shadow: 0 0.25rem 0.75rem var(--color-shadow);
   animation-duration: 2s;
 }
 
@@ -1576,10 +1591,10 @@ main > .about-who-section + .development-stages {
   height: 3.25rem;
   display: inline-grid;
   place-items: center;
-  border: 1px solid var(--color-footer-text);
+  border: 1px dotted var(--color-footer-text);
   border-radius: 0.25rem;
   background: transparent;
-  color: var(--color-footer-link);
+  color: var(--color-footer-heading);
   cursor: pointer;
 }
 
@@ -1589,6 +1604,7 @@ main > .about-who-section + .development-stages {
 
 .footer-copy:hover {
   border-color: var(--color-footer-link);
+  color: var(--color-footer-link);
 }
 
 .footer-copy:focus-visible {
