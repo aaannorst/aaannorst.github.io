@@ -583,8 +583,7 @@ main > .about-who-section + .development-stages {
   list-style: none;
 }
 
-/* "How I work" and "Tools used" headings and the principles centered at
-   every width */
+/* "How I work" heading and principles centered at every width */
 .principles-title {
   text-align: center;
 }
@@ -1311,10 +1310,24 @@ main > .about-who-section + .development-stages {
   font-weight: 750;
 }
 
+/* Fibonacci column counts like the project grid, skipping 4: 2, 3 from
+   40rem, 5 from 48rem (15 tools fill 3 and 5 columns evenly) */
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
+}
+
+@media (min-width: 40rem) {
+  .tool-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .tool-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .tool-list li {
