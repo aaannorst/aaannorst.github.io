@@ -45,14 +45,14 @@ export const about: AboutContent = {
   location: "the Netherlands (Central European Time), working remotely",
   // in stage order, one per stage
   howIWork: [
-    { text: "Community feedback shapes the product", stage: 1 },
-    { text: "Usability and accessibility first", stage: 2 },
-    { text: "Data visualized with an artist's eye", stage: 3 },
+    { text: "Feedback shapes the product", stage: 1 },
+    { text: "Usability and accessibility is first", stage: 2 },
+    { text: "Art-directed data visualization", stage: 3 },
     { text: "Mobile first, from the first sketch", stage: 4 },
     { text: "Open source where possible", stage: 5 },
-    { text: "Tested before it ships", stage: 6 },
+    { text: "Every test passed before shipping", stage: 6 },
     { text: "Documented and ready to hand over", stage: 7 },
-    { text: "Modern tooling, AI included when it helps", stage: 8 },
+    { text: "Modern tooling, AI included as necessary", stage: 8 },
   ],
   servicesIntro:
     "I turn early-stage ideas into clear, usable web applications for product teams and independent creators: structuring content and user journeys, building mobile-first, accessible interfaces, and testing them before launch.",
