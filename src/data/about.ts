@@ -18,8 +18,6 @@ interface AboutContent {
   howIWork?: readonly { text: string; stage: number }[];
   // opens the Services section: an extended version of the homepage intro
   servicesIntro?: string;
-  // closing section before the footer contact area
-  workingTogether?: string;
 }
 
 export const about: AboutContent = {
@@ -56,8 +54,6 @@ export const about: AboutContent = {
   ],
   servicesIntro:
     "I turn early-stage ideas into clear, usable web applications for product teams and independent creators: structuring content and user journeys, building mobile-first, accessible interfaces, and testing them before launch.",
-  workingTogether:
-    "Get in touch, and we'll find a way to work together that fits your project.",
 };
 
 interface DevelopmentStage {

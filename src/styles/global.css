@@ -653,15 +653,6 @@ main > .about-who-section + .development-stages {
   }
 }
 
-/* Closing "How to work together": centered at every width */
-.about-together .content-container {
-  text-align: center;
-}
-
-.about-together p {
-  margin-inline: auto;
-}
-
 .about-photo img {
   position: absolute;
   inset: 0;
