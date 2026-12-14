@@ -2,11 +2,13 @@
 import { developmentStages } from "../data/about";
 
 interface Props {
-  // collapsible stages with their summary always visible; open: every stage starts expanded (About)
-  open?: boolean;
+  // collapsible stages with their summary always visible, all closed at first;
+  // anchors: each stage gets a #stage-N id (About), and a stage named in the
+  // URL opens on arrival
+  anchors?: boolean;
 }
 
-const { open = false } = Astro.props;
+const { anchors = false } = Astro.props;
 ---
 
 <div class="stages">
@@ -25,11 +27,11 @@ const { open = false } = Astro.props;
   {
     developmentStages.map((stage) => (
       <li
-        id={open ? `stage-${stage.number}` : undefined}
+        id={anchors ? `stage-${stage.number}` : undefined}
         class="stage-step"
         data-stage={stage.number}
       >
-        <details class="stage-frame" open={open}>
+        <details class="stage-frame">
           <summary class="stage-row">
             <span class="stage-number">{stage.number}</span>
             <span class="stage-summary-text">
@@ -74,16 +76,13 @@ const { open = false } = Astro.props;
     const items = [...stages.querySelectorAll("details")];
     if (!toggle || items.length === 0) return;
 
-    // stages that start open (About) start closed on phones to keep the page
-    // short, except one targeted by the URL (#stage-N)
-    if (window.matchMedia("(max-width: 39.999rem)").matches) {
-      const target = location.hash
-        ? document.getElementById(location.hash.slice(1))
-        : null;
-      items.forEach((item) => {
-        if (!target?.contains(item)) item.open = false;
-      });
-    }
+    // a stage named in the URL (#stage-N) opens on arrival
+    const target = location.hash
+      ? document.getElementById(location.hash.slice(1))
+      : null;
+    items.forEach((item) => {
+      if (target?.contains(item)) item.open = true;
+    });
 
     const update = () => {
       const allOpen = items.every((item) => item.open);
