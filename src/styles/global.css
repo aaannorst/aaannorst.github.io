@@ -514,6 +514,14 @@ main > .about-who-section + .development-stages {
   font-size: 1rem;
 }
 
+/* the arrow points at the button beside the label; below about 25rem the
+   label wraps above the button, so the arrow is hidden there */
+@media (max-width: 24.999rem) {
+  .home-hero-cta-arrow {
+    display: none;
+  }
+}
+
 .home-hero-content .home-hero-cta a {
   min-height: 3.25rem;
   padding-inline: var(--space-3);
@@ -1444,6 +1452,12 @@ main > .about-who-section + .development-stages {
   font-weight: 750;
 }
 
+/* the arrow points at the email beside the heading, so it shows only in the
+   column layouts (40rem+), not when the email sits below */
+.footer-arrow {
+  display: none;
+}
+
 .site-footer:target h2 {
   color: var(--color-footer-heading-active);
 }
@@ -1483,6 +1497,10 @@ main > .about-who-section + .development-stages {
     text-align: start;
   }
 
+  .footer-arrow {
+    display: inline;
+  }
+
   /* its children join the footer grid */
   .footer-contact {
     display: contents;
@@ -1509,6 +1527,12 @@ main > .about-who-section + .development-stages {
 
   .site-footer-content {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* the heading and arrow stay on one line; at the narrow end (64-75rem)
+     they reach into the email column, whose content is right-aligned */
+  .site-footer h2 {
+    white-space: nowrap;
   }
 
   .footer-email-row {
