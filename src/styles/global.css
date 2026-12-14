@@ -1348,23 +1348,54 @@ main > .about-who-section + .development-stages {
   font-weight: 750;
 }
 
+/* "Tools used" in a dotted panel with the card radius; padding grows from
+   40rem (on phones more would split tool names mid-word) */
+.tools-panel {
+  padding: var(--space-2);
+  border: 1px dotted var(--color-border-strong);
+  border-radius: 0.5rem;
+  /* the grey of stage 8, Workflow & Tooling, as its open row shows it on
+     About (data-stage="8" sets --stage-color) */
+  background: color-mix(in srgb, var(--stage-color) 12%, var(--color-surface));
+}
+
+.tools-panel h3 {
+  margin-top: 0;
+}
+
+/* the section gap before the panel, as after it: 8rem from 64rem */
+@media (min-width: 64rem) {
+  .principle-list {
+    margin-bottom: calc(var(--space-5) * 2);
+  }
+}
+
+@media (min-width: 40rem) {
+  .tools-panel {
+    padding: var(--space-4);
+  }
+}
+
 /* Fibonacci column counts like the project grid, skipping 4: 2, 3 from
-   40rem, 5 from 48rem (15 tools fill 3 and 5 columns evenly) */
+   40rem, 5 from 64rem (15 tools fill 3 and 5 columns evenly) */
+/* Columns are as wide as their widest tool and spread edge to edge, so the
+   last column ends at the panel padding like the first starts at it */
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, auto);
+  justify-content: space-between;
   gap: var(--space-2);
 }
 
 @media (min-width: 40rem) {
   .tool-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, auto);
   }
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .tool-list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(5, auto);
   }
 }
 
