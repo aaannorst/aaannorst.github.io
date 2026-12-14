@@ -19,6 +19,9 @@ import { about, tools } from "../data/about";
   <section aria-labelledby="who-title">
     <div class="content-container">
       <h2 id="who-title">Who I am</h2>
+      <p>
+        <b>aaannorst</b> is <b>Áron Sánta</b>, sorted.
+      </p>
       {
         about.photo && (
           <div class="about-photo">
@@ -47,11 +50,35 @@ import { about, tools } from "../data/about";
           </div>
         )
       }
-      <p>
-        <b>aaannorst</b> is <b>Áron Sánta</b>, sorted.
-      </p>
-      {about.bio && about.bio.map((paragraph) => <p>{paragraph}</p>)}
-      {about.location && <p>Based in {about.location}.</p>}
+      {
+        about.bio &&
+          about.bio.map((paragraph) => {
+            // "\n" becomes a line break
+            const lines = (text: string) =>
+              text
+                .split("\n")
+                .map((line, index) => (index > 0 ? [<br />, line] : line));
+            const highlight = about.bioHighlight;
+            if (!highlight || !paragraph.includes(highlight)) {
+              return <p>{lines(paragraph)}</p>;
+            }
+            const [before, after] = paragraph.split(highlight);
+            return (
+              <p>
+                {lines(before)}
+                <span class="bio-highlight">{highlight}</span>
+                {lines(after)}
+              </p>
+            );
+          })
+      }
+      {
+        about.location && (
+          <p>
+            <span aria-hidden="true">🕐</span> Based in {about.location}.
+          </p>
+        )
+      }
     </div>
   </section>
 

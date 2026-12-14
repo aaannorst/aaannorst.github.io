@@ -346,8 +346,10 @@ main > section + section {
   max-width: 16ch;
 }
 
-/* rainbow palette of https://avatars.githubusercontent.com/u/2399955?v=4 */
-.home-hero-highlight {
+/* rainbow palette of https://avatars.githubusercontent.com/u/2399955?v=4;
+   also highlights a phrase in the About bio */
+.home-hero-highlight,
+.bio-highlight {
   color: var(--color-text);
   background-image: linear-gradient(
     90deg,
@@ -372,7 +374,8 @@ main > section + section {
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-  .home-hero-highlight {
+  .home-hero-highlight,
+  .bio-highlight {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -380,7 +383,8 @@ main > section + section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-hero-highlight {
+  .home-hero-highlight,
+  .bio-highlight {
     animation: none;
   }
 }
