@@ -281,10 +281,32 @@ main {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding-block: var(--space-4);
+  /* the last section ends as far above the footer as sections are apart */
+  padding-block: var(--space-4) calc(var(--space-4) * 2);
 }
 
+@media (min-width: 64rem) {
+  main {
+    padding-bottom: calc(var(--space-5) * 2);
+  }
+}
+
+/* Space between sections matches the hero text and the footer:
+   5rem, 8rem from 64rem */
 main > section + section {
+  margin-top: calc(var(--space-4) * 2);
+}
+
+@media (min-width: 64rem) {
+  main > section + section {
+    margin-top: calc(var(--space-5) * 2);
+  }
+}
+
+/* About: "Who I am" and "What I do" keep the earlier 4rem; they already
+   have enough white space around them */
+main > .page-intro + .about-who-section,
+main > .about-who-section + .development-stages {
   margin-top: var(--space-5);
 }
 
