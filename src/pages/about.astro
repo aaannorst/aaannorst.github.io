@@ -82,6 +82,19 @@ import { about, tools } from "../data/about";
     </div>
   </section>
 
+  <section class="development-stages" aria-labelledby="what-title">
+    <div class="content-container">
+      <h2 id="what-title">What I do</h2>
+      {about.servicesIntro && <p>{about.servicesIntro}</p>}
+      <p>
+        Projects can begin at different stages and revisit them as needed. The
+        items under “What you get” are examples and depend on the project scope.
+      </p>
+      <h3>Digital Product Development</h3>
+      <ServiceStages open />
+    </div>
+  </section>
+
   <section aria-labelledby="how-title">
     <div class="content-container">
       <h2 id="how-title">How I work</h2>
@@ -127,19 +140,6 @@ import { about, tools } from "../data/about";
           ))
         }
       </ul>
-    </div>
-  </section>
-
-  <section class="development-stages" aria-labelledby="what-title">
-    <div class="content-container">
-      <h2 id="what-title">Services</h2>
-      {about.servicesIntro && <p>{about.servicesIntro}</p>}
-      <p>
-        Projects can begin at different stages and revisit them as needed. The
-        items under “What you get” are examples and depend on the project scope.
-      </p>
-      <h3>Digital Product Development</h3>
-      <ServiceStages open />
     </div>
   </section>
 

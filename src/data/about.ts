@@ -3,7 +3,7 @@ import portrait from "../assets/aron-santa.jpg";
 
 // About page copy; each optional field renders only when filled in
 interface AboutContent {
-  // one line about who I am, under the page title
+  // one line under the page title, previewing the sections in order
   intro?: string;
   photo?: { src: ImageMetadata; alt: string };
   // earlier avatar, layered under the photo for a planned reveal effect
@@ -22,7 +22,8 @@ interface AboutContent {
 }
 
 export const about: AboutContent = {
-  intro: "Product design background, self-taught developer, pattern lover.",
+  intro:
+    "Who I am, what I do, how I work, and what you get when we build something together.",
   photo: {
     src: portrait,
     alt: "Áron Sánta smiling, in a plaid shirt",
