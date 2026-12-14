@@ -1690,6 +1690,17 @@ main > .about-who-section + .development-stages {
   flex: none;
 }
 
+/* the heading arrow and profile icons share the copyright's grey */
+.footer-arrow,
+.footer-profiles .footer-icon {
+  color: var(--color-footer-text);
+}
+
+/* on hover the icon turns white again, as before */
+.footer-profiles a:hover .footer-icon {
+  color: var(--color-footer-link);
+}
+
 .site-footer-bar {
   margin-top: var(--footer-space);
 }
