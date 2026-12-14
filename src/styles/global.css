@@ -511,14 +511,6 @@ main > .about-who-section + .development-stages {
   font-size: 1rem;
 }
 
-/* the arrow points at the button beside the label; below about 25rem the
-   label wraps above the button, so the arrow is hidden there */
-@media (max-width: 24.999rem) {
-  .home-hero-cta-arrow {
-    display: none;
-  }
-}
-
 .home-hero-content .home-hero-cta a {
   min-height: 3.25rem;
   padding-inline: var(--space-3);
