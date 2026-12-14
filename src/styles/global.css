@@ -626,6 +626,30 @@ main > .about-who-section + .development-stages {
   object-fit: cover;
 }
 
+/* On load the avatar shows first, then the portrait sweeps in over it
+   diagonally, at the angle of the rainbow title */
+.about-photo picture img {
+  mask-image: linear-gradient(110deg, #000 40%, transparent 60%);
+  mask-size: 300% 100%;
+  animation: portrait-reveal 1s ease-in-out 0.8s backwards;
+}
+
+@keyframes portrait-reveal {
+  from {
+    mask-position: 100% 0;
+  }
+
+  to {
+    mask-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-photo picture img {
+    animation: none;
+  }
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

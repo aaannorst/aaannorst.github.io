@@ -26,14 +26,14 @@ import { about, tools } from "../data/about";
             about.photo && (
               <div class="about-photo">
                 {about.photoUnderlay && (
-                  // hidden under the photo until the reveal effect exists, so no alt text yet
+                  // the handle's picture: shown briefly before the portrait
+                  // sweeps in over it, so it is decorative (empty alt)
                   <img
                     class="about-photo-underlay"
                     src={about.photoUnderlay.src}
                     alt=""
                     width="160"
                     height="160"
-                    loading="lazy"
                     decoding="async"
                   />
                 )}
