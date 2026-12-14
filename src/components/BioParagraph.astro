@@ -1,0 +1,27 @@
+---
+interface Props {
+  text: string;
+  // phrase shown in the rainbow, if the paragraph contains it
+  highlight?: string;
+}
+
+const { text, highlight } = Astro.props;
+const found = !!highlight && text.includes(highlight);
+const [before, after] = found ? text.split(highlight) : [text, ""];
+// "\n" becomes a line break
+const lines = (part: string) => part.split("\n");
+---
+
+<p>
+  {lines(before).map((line, index) => [index > 0 && <br />, line])}
+  {
+    found && (
+      <>
+        {/* the highlight starts a new line on wide screens only (CSS) */}
+        <br class="bio-highlight-break" />
+        <span class="bio-highlight">{highlight}</span>
+      </>
+    )
+  }
+  {lines(after).map((line, index) => [index > 0 && <br />, line])}
+</p>

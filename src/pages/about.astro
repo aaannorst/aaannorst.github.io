@@ -3,7 +3,12 @@ import { Picture } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import ServiceStages from "../components/ServiceStages.astro";
 import SelectedProjects from "../components/SelectedProjects.astro";
+import BioParagraph from "../components/BioParagraph.astro";
 import { about, tools } from "../data/about";
+
+// the first bio paragraph stays visible; the rest opens from "My story"
+const bioIntro = about.bio?.slice(0, 1) ?? [];
+const bioStory = about.bio?.slice(1) ?? [];
 ---
 
 <Layout
@@ -13,7 +18,26 @@ import { about, tools } from "../data/about";
   <section class="page-intro" aria-labelledby="about-title">
     <div class="content-container">
       <h1 id="about-title">About</h1>
-      {about.intro && <p>{about.intro}</p>}
+      {
+        about.handle && about.name && (
+          <p>
+            {about.handle} is <strong>{about.name}</strong>, sorted.
+          </p>
+        )
+      }
+      {
+        about.role && about.location && (
+          <p>
+            A <strong>{about.role}</strong> based in {about.location}
+            {about.workMode && (
+              <>
+                , <strong>{about.workMode}</strong>
+              </>
+            )}
+            .
+          </p>
+        )
+      }
     </div>
   </section>
 
@@ -50,38 +74,24 @@ import { about, tools } from "../data/about";
               </div>
             )
           }
-          <p>
-            <b>aaannorst</b> is <b>Áron Sánta</b>, sorted.
-          </p>
         </div>
         <div class="about-bio">
           {
-            about.bio &&
-              about.bio.map((paragraph) => {
-                // "\n" becomes a line break
-                const lines = (text: string) =>
-                  text
-                    .split("\n")
-                    .map((line, index) => (index > 0 ? [<br />, line] : line));
-                const highlight = about.bioHighlight;
-                if (!highlight || !paragraph.includes(highlight)) {
-                  return <p>{lines(paragraph)}</p>;
-                }
-                const [before, after] = paragraph.split(highlight);
-                return (
-                  <p>
-                    {lines(before)}
-                    <span class="bio-highlight">{highlight}</span>
-                    {lines(after)}
-                  </p>
-                );
-              })
+            bioIntro.map((text) => (
+              <BioParagraph text={text} highlight={about.bioHighlight} />
+            ))
           }
           {
-            about.location && (
-              <p>
-                <span aria-hidden="true">🕐</span> Based in {about.location}.
-              </p>
+            bioStory.length > 0 && (
+              <details class="bio-story">
+                <summary>
+                  My story
+                  <span class="bio-story-caret" aria-hidden="true" />
+                </summary>
+                {bioStory.map((text) => (
+                  <BioParagraph text={text} highlight={about.bioHighlight} />
+                ))}
+              </details>
             )
           }
         </div>

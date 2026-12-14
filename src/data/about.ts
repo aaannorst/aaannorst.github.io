@@ -3,8 +3,12 @@ import portrait from "../assets/aron-santa.jpg";
 
 // About page copy; each optional field renders only when filled in
 interface AboutContent {
-  // one line under the page title, previewing the sections in order
-  intro?: string;
+  // the intro under the page title: "<handle> is <name>, sorted." and
+  // "A <role> based in <location>, <workMode>." (name, role, and workMode bold)
+  handle?: string;
+  name?: string;
+  role?: string;
+  workMode?: string;
   photo?: { src: ImageMetadata; alt: string };
   // earlier avatar, layered under the photo for a planned reveal effect
   photoUnderlay?: { src: string; alt: string };
@@ -21,8 +25,10 @@ interface AboutContent {
 }
 
 export const about: AboutContent = {
-  intro:
-    "Who I am, what I do, how I work, and what you get when we build something together.",
+  handle: "aaannorst",
+  name: "Áron Sánta",
+  role: "web developer",
+  workMode: "working remotely",
   photo: {
     src: portrait,
     alt: "Áron Sánta smiling, in a plaid shirt",
@@ -34,13 +40,13 @@ export const about: AboutContent = {
   bioHighlight:
     "making things clean, organized, easy to understand, and joyful to explore",
   bio: [
-    "For me, web development is a creative ritual, guided by my intentions:\nmaking things clean, organized, easy to understand, and joyful to explore.",
+    "For me, web development is a creative ritual, guided by my intentions: making things clean, organized, easy to understand, and joyful to explore.",
     "I'm a self-taught developer, but I've done many different kinds of work before arriving here. It all started with an early interest in (Hungarian) linguistics, geometry, and patterns in general. I spent many years working in graphic design and 3D modelling, texturing and animation, before eventually developing an interest in CAD during my Product Design Engineering studies at the Budapest University of Technology and Economics.",
     "I started coding driven by a desire to create my own animated portfolio, I met Flash (ActionScript), then HTML, CSS, SVG, and JavaScript...",
     "Years later, I realized that, despite still not having a portfolio, I was spending hours every day reading IT-related material and cybersecurity news. I switched to Linux. Discovered GitHub. Fell in love with open-source software and community. Still, there was too much WordPress in my life. I played with Python and Lisp, programmed lights with C. I started out as a software tester, gradually moving towards QA analysis and automation, UX Design, and applied data visualization.",
     "Today, AI gives wings to software development — so let's be careful what we wish for :)\nBut seriously, development can finally keep up with our ideas, and I love it!",
   ],
-  location: "the Netherlands (Central European Time), working remotely",
+  location: "the Netherlands (Central European Time)",
   // in stage order, one per stage
   howIWork: [
     { text: "Feedback shapes the product", stage: 1 },
