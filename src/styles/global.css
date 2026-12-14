@@ -70,6 +70,14 @@ html {
   line-height: 1.5;
 }
 
+/* 64rem+: body text one step larger (17px), so it keeps up with the larger
+   headings; sizes set in rem elsewhere stay as they are */
+@media (min-width: 64rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+}
+
 /* in-page links (Contact) glide to their target instead of jumping;
    off for people who ask for reduced motion */
 @media (prefers-reduced-motion: no-preference) {
@@ -1093,7 +1101,8 @@ main > .about-who-section + .development-stages {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  font-size: 1.25rem;
+  /* one step below h3 (1.25rem+), so stage titles don't compete with it */
+  font-size: 1.125rem;
   font-weight: 750;
   list-style: none;
 }
@@ -1406,7 +1415,8 @@ main > .about-who-section + .development-stages {
   position: absolute;
   top: -0.25rem;
   right: -0.25rem;
-  font-size: 0.5rem;
+  /* the smallest size that stays readable */
+  font-size: 0.6875rem;
 }
 
 /* Footer: one contact area on every page. The email button (primary) comes
