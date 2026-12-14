@@ -28,12 +28,14 @@ export const about: AboutContent = {
     src: "https://avatars.githubusercontent.com/u/2399955?v=4",
     alt: "A beam of white light spreading into a rainbow spectrum on a black background",
   },
-  location: "the Netherlands (Central European Time), working remotely",
   bio: [
-    "For me, web development was the first space where everything I care about came together: making things clean, organized, easy to understand and joyful to explore.",
-    "I moved towards code during my Product Design Engineering studies at the Budapest University of Technology and Economics. I started with Flash, HTML, JavaScript and SVG, and later my ideas led me to Python and Lisp. I started out as a software tester, but the work turned more into QA analysis and automation. Today, AI is a wonderful tool in my development work. Development can finally keep up with my ideas, and I love it!",
-    "I'm a self-taught developer, and before that I did many different kinds of work. It started with an early interest in linguistics, geometry and patterns in general. From there I focused on graphic design, then on 3D modeling, texturing and animation, and later 3D modeling led me to CAD.",
+    "For me, web development is a creative ritual, guided by my intentions: making things clean, organized, easy to understand, and joyful to explore.",
+    "I'm a self-taught developer, but I've done many different kinds of work before arriving here. It all started with an early interest in (Hungarian) linguistics, geometry, and patterns in general. I spent many years working in graphic design and 3D modelling, texturing and animation, before eventually developing an interest in CAD.",
+    "I started coding during my Product Design Engineering studies at the Budapest University of Technology and Economics. Driven by a desire to create my own animated portfolio, I started with Flash (ActionScript), then HTML, CSS, SVG, and JavaScript...",
+    "Years later, I realized that, despite still not having a portfolio, I was spending hours every day reading IT-related material and cybersecurity news. I switched to Linux. Discovered GitHub. Fell in love with open-source software and community. Still, there was too much WordPress in my life. I played with Python and Lisp, programmed lights with C. I started out as a software tester, gradually moving towards QA analysis and automation, UX Design, and applied data visualization.",
+    "Today, AI gives wings to software development — so let's be careful what we wish for :) But seriously, development can finally keep up with our ideas, and I love it!",
   ],
+  location: "the Netherlands (Central European Time), working remotely",
   howIWork: [
     "Usability and accessibility first",
     "Mobile first, from the first sketch",
