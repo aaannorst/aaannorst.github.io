@@ -342,26 +342,15 @@ main > .about-who-section + .development-stages {
   padding-top: var(--space-4);
 }
 
-/* 64rem+: three columns (heading spans two); the min-height centering replaces
-   the top padding. */
+/* 64rem+: three columns (heading spans two); 8rem above the intro, the same
+   as the gap below it to "Selected projects" */
 @media (min-width: 64rem) {
   .home-hero {
-    padding-top: 0;
+    padding-top: calc(var(--space-5) * 2);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-4);
-    /* Add space around the intro, but keep the "Selected projects" heading and
-       the top of the cards (about 8rem) above the fold. min-height never clips:
-       on short screens the intro keeps its natural height. vh is the fallback
-       for browsers without svh. */
-    --hero-fold-offset: calc(
-      var(--header-min-height) + var(--space-4) + var(--space-5) + 8rem
-    );
-    min-height: min(calc(100vh - var(--hero-fold-offset)), 36rem);
-    min-height: min(calc(100svh - var(--hero-fold-offset)), 36rem);
-    /* Center the row in the tall intro; inside it, the CTA's bottom lines up
-       with the heading's bottom. */
-    align-content: center;
+    /* the CTA's bottom lines up with the heading's bottom */
     align-items: end;
   }
 
