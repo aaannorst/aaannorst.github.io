@@ -370,6 +370,23 @@ main > .about-who-section + .development-stages {
   max-width: 16ch;
 }
 
+/* Tablet (40rem to 64rem): the intro keeps its inner layout (heading left,
+   paragraph and email centered under it) in a column as wide as its content,
+   and that column sits in the horizontal center of the page */
+@media (min-width: 40rem) and (max-width: 63.999rem) {
+  .home-hero {
+    display: grid;
+    grid-template-columns: fit-content(44rem);
+    justify-content: center;
+    /* optical centering: the heading and paragraph lines end short of their
+       boxes, so the text looked shifted left; extra start padding moves the
+       column right by half of it, only where there is room */
+    padding-inline-start: calc(
+      var(--page-side-gutter) + clamp(0rem, (100vw - 40rem) * 0.6, 6.5rem)
+    );
+  }
+}
+
 /* rainbow palette of https://avatars.githubusercontent.com/u/2399955?v=4;
    also highlights a phrase in the About bio */
 .home-hero-highlight,
@@ -443,6 +460,17 @@ main > .about-who-section + .development-stages {
   margin: 0 0 var(--space-2);
   color: var(--color-muted);
   font-weight: 600;
+}
+
+/* the name links to About quietly: muted like the line, underlined */
+.home-hero-eyebrow a {
+  color: inherit;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+
+.home-hero-eyebrow a:hover {
+  color: var(--color-text);
 }
 
 /* Label beside a button that shows the address itself, so visitors without a
