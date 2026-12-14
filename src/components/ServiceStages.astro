@@ -74,6 +74,17 @@ const { open = false } = Astro.props;
     const items = [...stages.querySelectorAll("details")];
     if (!toggle || items.length === 0) return;
 
+    // stages that start open (About) start closed on phones to keep the page
+    // short, except one targeted by the URL (#stage-N)
+    if (window.matchMedia("(max-width: 39.999rem)").matches) {
+      const target = location.hash
+        ? document.getElementById(location.hash.slice(1))
+        : null;
+      items.forEach((item) => {
+        if (!target?.contains(item)) item.open = false;
+      });
+    }
+
     const update = () => {
       const allOpen = items.every((item) => item.open);
       const label = allOpen ? "Close all stages" : "Open all stages";
