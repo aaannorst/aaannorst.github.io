@@ -130,12 +130,14 @@ a:hover {
   color: var(--color-accent-hover);
 }
 
+/* Hover and current states look bolder through a text stroke, not a heavier
+   weight: a heavier weight widens the text and shifts what sits next to it */
 a:not(.project-card-link):hover {
-  font-weight: 800;
+  -webkit-text-stroke: 0.03em currentColor;
 }
 
 a.brand:hover {
-  font-weight: 900;
+  -webkit-text-stroke: 0.045em currentColor;
 }
 
 a:focus-visible,
@@ -238,7 +240,7 @@ summary:focus-visible {
 }
 
 .site-navigation a[aria-current] {
-  font-weight: 900;
+  -webkit-text-stroke: 0.045em currentColor;
 }
 
 .theme-toggle {
@@ -967,7 +969,7 @@ main > .about-who-section + .development-stages {
 }
 
 .project-card:hover .card-link {
-  font-weight: 800;
+  -webkit-text-stroke: 0.03em currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1518,6 +1520,47 @@ main > .about-who-section + .development-stages {
 
 .site-footer .footer-email:focus-visible {
   outline-offset: 3px;
+}
+
+/* Email buttons (hero, footer, 404) in the moving rainbow of the hero text;
+   white text on the darker light-theme colors, near-black on the dark ones */
+.home-hero-content a,
+.home-hero-content a:hover,
+.cta-button,
+.cta-button:hover,
+.site-footer .footer-email,
+.site-footer .footer-email:hover {
+  background-color: var(--brand-violet);
+  background-image: linear-gradient(
+    90deg,
+    var(--brand-red),
+    var(--brand-orange),
+    var(--brand-yellow),
+    var(--brand-green),
+    var(--brand-teal),
+    var(--brand-blue),
+    var(--brand-violet),
+    var(--brand-red)
+  );
+  background-position: 0 50%;
+  background-size: 200% 100%;
+  color: var(--color-on-accent);
+  animation: rainbow 8s linear infinite;
+}
+
+/* hover speeds the colors up */
+.home-hero-content a:hover,
+.cta-button:hover,
+.site-footer .footer-email:hover {
+  animation-duration: 2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-content a,
+  .cta-button,
+  .site-footer .footer-email {
+    animation: none;
+  }
 }
 
 /* Copy button beside the email button: same height, outlined, icon only */
