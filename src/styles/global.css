@@ -70,6 +70,14 @@ html {
   line-height: 1.5;
 }
 
+/* in-page links (Contact) glide to their target instead of jumping;
+   off for people who ask for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 h1,
 h2,
 h3 {
