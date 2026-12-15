@@ -704,6 +704,26 @@ main > .about-what-section + section {
   transform: translateY(15%) rotate(-135deg);
 }
 
+/* the story eases open and closed (browsers with ::details-content and
+   interpolate-size; elsewhere it opens at once); no motion when reduced */
+@media (prefers-reduced-motion: no-preference) {
+  .bio-story {
+    interpolate-size: allow-keywords;
+  }
+
+  .bio-story::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 300ms ease,
+      content-visibility 300ms allow-discrete;
+  }
+
+  .bio-story[open]::details-content {
+    block-size: auto;
+  }
+}
+
 .bio-story summary::before,
 .bio-story summary::after {
   content: "";
