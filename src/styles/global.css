@@ -1,6 +1,6 @@
-/* Design tokens and site-wide typography. Colors use light-dark(): the system preference applies unless data-theme forces a scheme. */
+/* Design tokens and site-wide typography. Colors use light-dark(): dark by default, light when data-theme="light" (the visitor's choice). */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --color-surface: light-dark(#ffffff, #121212);
   --color-surface-hover: light-dark(#f5f5f5, #1e1e1e);
   --color-surface-pressed: light-dark(#ededed, #2a2a2a);
@@ -1570,27 +1570,18 @@ main > .about-what-section + section {
   object-fit: contain;
 }
 
-/* Logos sit on the page surface; a tool with an official on-dark variant swaps it in the dark theme. */
-.tool-icon .tool-icon-dark {
+/* Logos sit on the page surface; a tool with an official on-dark variant
+   shows it in the dark theme (the default) and its usual logo in light. */
+.tool-icon .tool-icon-light {
   display: none;
 }
 
-:root[data-theme="dark"] .tool-icon .tool-icon-light {
-  display: none;
-}
-
-:root[data-theme="dark"] .tool-icon .tool-icon-dark {
+:root[data-theme="light"] .tool-icon .tool-icon-light {
   display: block;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .tool-icon .tool-icon-light {
-    display: none;
-  }
-
-  :root:not([data-theme="light"]) .tool-icon .tool-icon-dark {
-    display: block;
-  }
+:root[data-theme="light"] .tool-icon .tool-icon-dark {
+  display: none;
 }
 
 .tool-icon sup {

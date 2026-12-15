@@ -73,17 +73,14 @@ const currentPage = (href: string) => {
   </div>
 </header>
 
-<!-- theme toggle: keeps the choice in localStorage; without a choice the system preference applies -->
+<!-- theme toggle: keeps the choice in localStorage; without a choice the theme is dark -->
 <script>
   const toggle = document.querySelector<HTMLButtonElement>(".theme-toggle");
-  const systemDark = matchMedia("(prefers-color-scheme: dark)");
-  // both media-scoped tags take the current background, so a forced theme wins over the system one
+  // the browser UI color follows the current background
   const themeColorMetas = document.querySelectorAll('meta[name="theme-color"]');
 
-  const isDark = () => {
-    const forced = document.documentElement.dataset.theme;
-    return forced ? forced === "dark" : systemDark.matches;
-  };
+  // dark unless the visitor chose light
+  const isDark = () => document.documentElement.dataset.theme !== "light";
 
   const sync = () => {
     toggle?.setAttribute("aria-pressed", String(isDark()));
@@ -107,7 +104,5 @@ const currentPage = (href: string) => {
       }
       sync();
     });
-
-    systemDark.addEventListener("change", sync);
   }
 </script>
