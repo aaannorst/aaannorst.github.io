@@ -3,9 +3,8 @@ import portrait from "../assets/aron-santa.jpg";
 
 // About page copy; each optional field renders only when filled in
 interface AboutContent {
-  // the intro under the page title: "<handle> is <name>, sorted." and
-  // "A <role> based in <location>, <workMode>." (name, role, and workMode bold)
-  handle?: string;
+  // the intro under the page title: "I'm <name>, a <role> based in
+  // <location>, <workMode> (<timeZone>)." (name, role, and workMode bold)
   name?: string;
   role?: string;
   workMode?: string;
@@ -13,6 +12,8 @@ interface AboutContent {
   // earlier avatar, layered under the photo for a planned reveal effect
   photoUnderlay?: { src: string; alt: string };
   location?: string;
+  // short time zone name, e.g. CET
+  timeZone?: string;
   // "Who I am" paragraphs, in my own words
   // "\n" in a paragraph renders as a line break
   bio?: readonly string[];
@@ -25,7 +26,6 @@ interface AboutContent {
 }
 
 export const about: AboutContent = {
-  handle: "aaannorst",
   name: "Áron Sánta",
   role: "web developer",
   workMode: "working remotely",
@@ -46,7 +46,8 @@ export const about: AboutContent = {
     "Years later, I realized that, despite still not having a portfolio, I was spending hours every day reading IT-related material and cybersecurity news. I switched to Linux. Discovered GitHub. Fell in love with open-source software and community. Still, there was too much WordPress in my life. I played with Python and Lisp, programmed lights with C. I started out as a software tester, gradually moving towards QA analysis and automation, UX Design, and applied data visualization.",
     "Today, AI gives wings to software development — so let's be careful what we wish for :)\nBut seriously, development can finally keep up with our ideas, and I love it!",
   ],
-  location: "the Netherlands (Central European Time)",
+  location: "the Netherlands",
+  timeZone: "CET",
   // in stage order, one per stage
   howIWork: [
     { text: "Feedback shapes the product", stage: 1 },

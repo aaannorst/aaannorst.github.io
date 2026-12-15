@@ -19,22 +19,16 @@ const bioStory = about.bio?.slice(1) ?? [];
     <div class="content-container">
       <h1 id="about-title">About</h1>
       {
-        about.handle && about.name && (
+        about.name && about.role && about.location && (
           <p>
-            {about.handle} is <strong>{about.name}</strong>, sorted.
-          </p>
-        )
-      }
-      {
-        about.role && about.location && (
-          <p>
-            A <strong>{about.role}</strong> based in {about.location}
+            I'm <strong>{about.name}</strong>, a <strong>{about.role}</strong>{" "}
+            based in {about.location}
             {about.workMode && (
               <>
                 , <strong>{about.workMode}</strong>
               </>
             )}
-            .
+            {about.timeZone && ` (${about.timeZone})`}.
           </p>
         )
       }
