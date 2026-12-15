@@ -60,7 +60,7 @@ export const about: AboutContent = {
     { text: "Simple modern tooling, AI ready", stage: 8 },
   ],
   servicesIntro:
-    "I turn early-stage ideas into clear, usable web applications for product teams and independent creators: structuring content and user journeys, building mobile-first, accessible interfaces, and testing them before launch.",
+    "I take a product from first sketch to launch, or step in at the stage you need: shaping its structure and user journeys, designing and building mobile-first, accessible interfaces, and testing them before they go live.",
 };
 
 interface DevelopmentStage {

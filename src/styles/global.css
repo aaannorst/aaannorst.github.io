@@ -321,10 +321,16 @@ main > section + section {
   }
 }
 
-/* About: "Who I am" and "What I do" keep the earlier 4rem; they already
-   have enough white space around them */
-main > .page-intro + .about-who-section,
-main > .about-who-section + .about-what-section {
+/* About: "Who I am" keeps the earlier 4rem; it already has enough white
+   space around it */
+main > .page-intro + .about-who-section {
+  margin-top: var(--space-5);
+}
+
+/* About: "What I do" is one short paragraph, so it sits closer to its
+   neighbours: 4rem above and below, like "Who I am" */
+main > .about-who-section + .about-what-section,
+main > .about-what-section + section {
   margin-top: var(--space-5);
 }
 
