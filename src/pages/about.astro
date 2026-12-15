@@ -93,16 +93,22 @@ const bioStory = about.bio?.slice(1) ?? [];
     </div>
   </section>
 
-  <section class="development-stages" aria-labelledby="what-title">
+  <section class="about-what-section" aria-labelledby="what-title">
     <div class="content-container">
       <h2 id="what-title">What I do</h2>
       {about.servicesIntro && <p>{about.servicesIntro}</p>}
-      <p>
-        Projects can begin at different stages and revisit them as needed. The
-        items under “What you get” are examples and depend on the project scope.
-      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="services-title">
+    <div class="content-container">
+      <h2 id="services-title">Services</h2>
       <ServiceStages anchors>
-        <h3>Services</h3>
+        <p>
+          Projects can begin at different stages and revisit them as needed.
+          The items under “What you get” are examples and depend on the project
+          scope.
+        </p>
       </ServiceStages>
     </div>
   </section>

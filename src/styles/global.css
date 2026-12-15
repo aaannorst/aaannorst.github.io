@@ -324,7 +324,7 @@ main > section + section {
 /* About: "Who I am" and "What I do" keep the earlier 4rem; they already
    have enough white space around them */
 main > .page-intro + .about-who-section,
-main > .about-who-section + .development-stages {
+main > .about-who-section + .about-what-section {
   margin-top: var(--space-5);
 }
 
@@ -1267,9 +1267,8 @@ main > .about-who-section + .development-stages {
   margin-bottom: var(--space-1);
 }
 
-/* the heading (About) or sentence (Home) before the stages, with the caret
-   at the end of its line */
-.stages-heading > :is(h3, p) {
+/* the sentence before the stages, with the caret at the end of its line */
+.stages-heading > p {
   margin: 0;
 }
 
